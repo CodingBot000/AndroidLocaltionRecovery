@@ -8,27 +8,27 @@
 2. 지도 아래의 **1× ▾**를 눌러 **5×**를 선택한 뒤 **재생**을 눌러 주세요. 120초의 가상 주행은 명목상 약 24초이며, 실제 실행 시간은 기기와 처리 지연에 따라 달라집니다.
 3. 상태 경계를 자세히 보려면 **일시정지**와 **Step**을 사용해 주세요. **지도 범례**에서 위치 출처별 표식을 확인하고 **진단 보기**에서 판정 로그를 읽습니다. 완료 후 **결과**에서 해당 가상 주행의 평가를 확인합니다.
 
-| 관측한 가상 시각 | 화면과 실제 판정 |
-|---:|---|
-| 28초 | 정상 추적과 지도 매칭 위치. [실행 화면](demo/recovery-ui/ol07-tracking.png) |
-| 54초 | GPS 손실과 경로 기반 DR. 마지막 Fix 이후 6초, 추정 상한까지 9초. [실행 화면](demo/recovery-ui/ol07-estimating.png) |
-| 63초 | `DR_LIMIT`로 추정을 멈추고 마지막 확인 위치를 표시. [실행 화면](demo/recovery-ui/ol07-last-known.png) |
-| 71초 | 재획득 후보를 확인하는 중. [실행 화면](demo/recovery-ui/ol07-recovering.png) |
-| 73초 | `SIGNAL_RECOVERED`와 정상 추적 복귀. [실행 화면](demo/recovery-ui/ol07-recovered.png) |
-| 120초 | 주행 완료. 매칭 정확도·커버리지의 분모와 해당 실행의 복구 지연을 표시. [결과 화면](demo/recovery-ui/ol07-complete-results.png) |
+| 관측한 가상 시각 | 화면과 실제 판정 | 미리보기 |
+|---:|---|:---:|
+| 28초 | 정상 추적과 지도 매칭 위치. | <img src="demo/recovery-ui/ol07-tracking.png" width="180" alt="OL07 28초 정상 추적과 지도 매칭 위치"> |
+| 54초 | GPS 손실과 경로 기반 DR. 마지막 Fix 이후 6초, 추정 상한까지 9초. | <img src="demo/recovery-ui/ol07-estimating.png" width="180" alt="OL07 54초 GPS 손실과 경로 기반 DR"> |
+| 63초 | `DR_LIMIT`로 추정을 멈추고 마지막 확인 위치를 표시. | <img src="demo/recovery-ui/ol07-last-known.png" width="180" alt="OL07 63초 추정 중단과 마지막 확인 위치"> |
+| 71초 | 재획득 후보를 확인하는 중. | <img src="demo/recovery-ui/ol07-recovering.png" width="180" alt="OL07 71초 재획득 후보"> |
+| 73초 | `SIGNAL_RECOVERED`와 정상 추적 복귀. | <img src="demo/recovery-ui/ol07-recovered.png" width="180" alt="OL07 73초 정상 추적 복귀"> |
+| 120초 | 주행 완료. 매칭 정확도·커버리지의 분모와 해당 실행의 복구 지연을 표시. | <img src="demo/recovery-ui/ol07-complete-results.png" width="180" alt="OL07 120초 주행 완료와 평가 결과"> |
 
 ## 기본 OSM 데모
 
 기본 ODEMO_LONG(서울 성수동, 가상 180초)을 실행합니다. GPS 점프·신호 손실·재획득·경로 이탈과 복귀를 지도 및 진단 로그에서 확인합니다.
 
-| 시나리오 | 관찰 내용 |
-|---|---|
-| ODEMO_LONG | 복합 위치 장애와 이탈·복귀 |
-| OL02 | 판교 위치 점프 거부 · [32초](demo/recovery-ui/ol02-jump.png) |
-| OL06 / OL07 | 남산 터널의 짧은·긴 손실 |
-| OL08 | 수영강 교량 위 정차·손실 |
-| OL10 | 삼성동 평행도로의 모호한 매칭 · [첫 관측](demo/recovery-ui/ol10-ambiguous.png) |
-| OL13 | 수서 나들목의 [이탈 및 재탐색 권고 44초](demo/recovery-ui/ol13-departure.png)와 [복귀 67초](demo/recovery-ui/ol13-return.png) |
+| 시나리오 | 관찰 내용 | 미리보기 |
+|---|---|:---:|
+| ODEMO_LONG | 복합 위치 장애와 이탈·복귀 | |
+| OL02 | 판교 위치 점프 거부 · 32초 | <img src="demo/recovery-ui/ol02-jump.png" width="180" alt="OL02 32초 판교 위치 점프 거부"> |
+| OL06 / OL07 | 남산 터널의 짧은·긴 손실 | |
+| OL08 | 수영강 교량 위 정차·손실 | |
+| OL10 | 삼성동 평행도로의 모호한 매칭 · 첫 관측 | <img src="demo/recovery-ui/ol10-ambiguous.png" width="180" alt="OL10 첫 관측에서 삼성동 평행도로의 모호한 매칭"> |
+| OL13 | 수서 나들목의 이탈 및 재탐색 권고 44초와 복귀 67초 | <img src="demo/recovery-ui/ol13-departure.png" width="140" alt="OL13 44초 경로 이탈 및 재탐색 권고"> <img src="demo/recovery-ui/ol13-return.png" width="140" alt="OL13 67초 경로 복귀"> |
 
 Follow, Overview, Free 및 재생·일시정지·Step·Reset·배속 조작을 지원합니다. [지도 갤러리](osm-visual-verification.md) · [최종 캡처 환경과 실제 판정](recovery-ui-validation.md#f6--실제-화면과-문서)
 

@@ -73,16 +73,16 @@ G8 최종 재시험 준비 시 잠금이 해제된 단말의 홈 화면 복원�
 
 공개 PNG 10장은 제품 `ce617de`의 Debug APK에서 실제 Step과 독립 재생을 대조해 촬영했다. API 36 ARM64, 1,080×2,400, density 420, en-US, 글꼴 100%, Day·Follow 조건이다. 새 캡처의 시나리오·시각·신호·위치 출처·경로·reason code 기록은 이전 UI와 바이트 단위로 일치했다. 실제 화면에 재생·배속·범례 조작이 보이는지 확인한 뒤 PNG 원본을 그대로 반영했다. [캡처 및 측정 APK의 해시](benchmarks/recovery-ui-pr9-final-api36.json)
 
-| OL07 가상 시각 | 실제 화면과 판정 |
-|---:|---|
-| 28초 | TRACKING · MAP_MATCHED · ON_ROUTE. 22초 `AMBIGUOUS`는 최근 판정 이력이다. [정상](demo/recovery-ui/ol07-tracking.png) |
-| 54초 | LOST · DEAD_RECKONED. Fix 경과 6초, DR 상한 잔여 9초. [추정](demo/recovery-ui/ol07-estimating.png) |
-| 63초 | LOST · LAST_KNOWN. Fix 경과 15초, `DR_LIMIT`. [추정 중단](demo/recovery-ui/ol07-last-known.png) |
-| 71초 | RECOVERING · LAST_KNOWN. 실제 재획득 후보 1/3과 `RECOVERY_PENDING`. [재획득](demo/recovery-ui/ol07-recovering.png) |
-| 73초 | TRACKING · MAP_MATCHED · ON_ROUTE와 `SIGNAL_RECOVERED`. [복구](demo/recovery-ui/ol07-recovered.png) |
-| 120초 | `RUN_COMPLETED`, 단일 가상 주행의 커버리지·paired 오차와 검사 결과. [평가](demo/recovery-ui/ol07-complete-results.png) |
+| OL07 가상 시각 | 실제 화면과 판정 | 미리보기 |
+|---:|---|:---:|
+| 28초 | TRACKING · MAP_MATCHED · ON_ROUTE. 22초 `AMBIGUOUS`는 최근 판정 이력이다. | <img src="demo/recovery-ui/ol07-tracking.png" width="180" alt="OL07 28초 정상"> |
+| 54초 | LOST · DEAD_RECKONED. Fix 경과 6초, DR 상한 잔여 9초. | <img src="demo/recovery-ui/ol07-estimating.png" width="180" alt="OL07 54초 추정"> |
+| 63초 | LOST · LAST_KNOWN. Fix 경과 15초, `DR_LIMIT`. | <img src="demo/recovery-ui/ol07-last-known.png" width="180" alt="OL07 63초 추정 중단"> |
+| 71초 | RECOVERING · LAST_KNOWN. 실제 재획득 후보 1/3과 `RECOVERY_PENDING`. | <img src="demo/recovery-ui/ol07-recovering.png" width="180" alt="OL07 71초 재획득"> |
+| 73초 | TRACKING · MAP_MATCHED · ON_ROUTE와 `SIGNAL_RECOVERED`. | <img src="demo/recovery-ui/ol07-recovered.png" width="180" alt="OL07 73초 복구"> |
+| 120초 | `RUN_COMPLETED`, 단일 가상 주행의 커버리지·paired 오차와 검사 결과. | <img src="demo/recovery-ui/ol07-complete-results.png" width="180" alt="OL07 120초 평가"> |
 
-README에는 정상·추정·복구 세 장과 추정 중단 링크를 배치했다. 상세 시연에는 OL02 거부, OL10 모호성, OL13 이탈·복귀의 실제 화면도 연결했다. 공개 자료는 가상 주행 캡처이며 `FLAG_SECURE`가 적용된 Live 화면은 계측으로 확인했다. 기존 OSM 갤러리와 이전 PR 캡처는 이력으로 보존했다. Markdown 30개에서 상대 링크와 앵커 372개를 검사했다. [실행 안내](demo.md#ol07-시연)
+당시 README에는 정상·추정·복구 세 장과 추정 중단 링크를 배치했다. 상세 시연에는 OL02 거부, OL10 모호성, OL13 이탈·복귀의 실제 화면도 연결했다. 공개 자료는 가상 주행 캡처이며 `FLAG_SECURE`가 적용된 Live 화면은 계측으로 확인했다. 기존 OSM 갤러리와 이전 PR 캡처는 이력으로 보존했다. Markdown 30개에서 상대 링크와 앵커 372개를 검사했다. [실행 안내](demo.md#ol07-시연)
 
 구현과 성능 시험을 종료했다. G3는 **PASS**, G7·G8·G9는 **INCONCLUSIVE**다. 반복 관측된 Native Heap PSS 증가와 현재 제품의 실제 GPS·잠금 이후 생명주기 미검증 범위는 별도 기록에 남겼다. [최종 수용 판단과 잔여 위험](recovery-ui-final-acceptance.md)
 
@@ -200,17 +200,17 @@ API 26의 초기 후보에서 `UiDevice.pressHome()`이 false를 반환한 뒤 �
 
 최종 앱 UI 소스 `3e35cf85446d9a2fc8f0079232ea58a0197e43ad`의 Debug APK를 API 36 ARM64 에뮬레이터에서 실행했다. 공개 PNG는 1080×2400, density 420, en-US, 글꼴 100%, Day와 기본 Follow로 촬영했다. `RecoveryUiCaptureTest`가 실제 앱의 Step을 반복 실행했고 별도 재생 결과로 상태와 관측 이벤트를 확인했다. 최종 후보와 기준선의 시나리오·가상 시각·신호·위치 출처·경로·실제 reason code 기록은 동일했다.
 
-| 원본 | 가상 시각 | 관측 상태 및 판정 |
-|---|---:|---|
-| [OL07 정상](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-tracking.png) | 28,000ms | TRACKING · MAP_MATCHED · ON_ROUTE |
-| [OL07 추정](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-estimating.png) | 54,000ms | LOST · DEAD_RECKONED · UNKNOWN. Fix 경과 6초, 추정 상한 9초 남음 |
-| [OL07 중단](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-last-known.png) | 63,000ms | LOST · LAST_KNOWN · `DR_LIMIT` |
-| [OL07 복구](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-recovered.png) | 73,000ms | TRACKING · MAP_MATCHED · ON_ROUTE · `SIGNAL_RECOVERED` |
-| [OL07 결과](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-complete-results.png) | 120,000ms | `RUN_COMPLETED`, 해당 가상 실행 평가 |
-| [OL02 관측 거부](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol02-jump.png) | 32,000ms | DEGRADED · `IMPLAUSIBLE_MOVE` |
-| [OL10 모호성](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol10-ambiguous.png) | 0ms | TRACKING · OBSERVED · UNKNOWN · `AMBIGUOUS` |
-| [OL13 이탈](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol13-departure.png) | 44,000ms | TRACKING · MAP_MATCHED · OFF_ROUTE · `REROUTE_RECOMMENDED` |
-| [OL13 복귀](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol13-return.png) | 67,000ms | TRACKING · MAP_MATCHED · ON_ROUTE · `ROUTE_RETURNED` |
+| 장면 | 가상 시각 | 관측 상태 및 판정 | 미리보기 |
+|---|---:|---|:---:|
+| OL07 정상 | 28,000ms | TRACKING · MAP_MATCHED · ON_ROUTE | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-tracking.png" width="162" alt="OL07 정상 (28,000ms)"> |
+| OL07 추정 | 54,000ms | LOST · DEAD_RECKONED · UNKNOWN. Fix 경과 6초, 추정 상한 9초 남음 | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-estimating.png" width="162" alt="OL07 추정 (54,000ms)"> |
+| OL07 중단 | 63,000ms | LOST · LAST_KNOWN · `DR_LIMIT` | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-last-known.png" width="162" alt="OL07 중단 (63,000ms)"> |
+| OL07 복구 | 73,000ms | TRACKING · MAP_MATCHED · ON_ROUTE · `SIGNAL_RECOVERED` | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-recovered.png" width="162" alt="OL07 복구 (73,000ms)"> |
+| OL07 결과 | 120,000ms | `RUN_COMPLETED`, 해당 가상 실행 평가 | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol07-complete-results.png" width="162" alt="OL07 결과 (120,000ms)"> |
+| OL02 관측 거부 | 32,000ms | DEGRADED · `IMPLAUSIBLE_MOVE` | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol02-jump.png" width="162" alt="OL02 관측 거부 (32,000ms)"> |
+| OL10 모호성 | 0ms | TRACKING · OBSERVED · UNKNOWN · `AMBIGUOUS` | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol10-ambiguous.png" width="162" alt="OL10 모호성 (0ms)"> |
+| OL13 이탈 | 44,000ms | TRACKING · MAP_MATCHED · OFF_ROUTE · `REROUTE_RECOMMENDED` | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol13-departure.png" width="162" alt="OL13 이탈 (44,000ms)"> |
+| OL13 복귀 | 67,000ms | TRACKING · MAP_MATCHED · ON_ROUTE · `ROUTE_RETURNED` | <img src="https://raw.githubusercontent.com/CodingBot000/AndroidLocaltionRecovery/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo/recovery-ui/ol13-return.png" width="162" alt="OL13 복귀 (67,000ms)"> |
 
 README의 대표 화면 세 장과 데모를 위의 실제 캡처로 갱신했다. 국내 OSM 갤러리와 이전 검증 결과는 각 시기 기록에서 참조한다. 공개 원본 9장은 가상 주행이며 Live 화면은 `FLAG_SECURE`를 적용한 상태에서 계측으로 검수했다. [당시 데모](https://github.com/CodingBot000/AndroidLocaltionRecovery/blob/8c572cd1d5e8c1378834310bccab43b058f16e4a/docs/demo.md)
 
