@@ -35,7 +35,7 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 |:---:|:---:|:---:|
 | <img src="docs/demo/recovery-ui/ol07-last-known.png" width="220" alt="OL07 63초 추정 중단"> | <img src="docs/demo/recovery-ui/ol07-recovering.png" width="220" alt="OL07 71초 재획득 후보"> | <img src="docs/demo/recovery-ui/ol07-complete-results.png" width="220" alt="OL07 주행 평가 결과"> |
 
-[시연 및 다른 장애 시나리오](docs/demo.md) · [국내 10개 지도 갤러리](docs/osm-visual-verification.md)
+[시연 및 다른 장애 시나리오](docs/demo.md) · [국내 10개 지도 스크린샷 기반 갤러리](docs/osm-visual-verification.md)
 
 ## 핵심 기술 성과
 
