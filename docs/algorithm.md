@@ -29,7 +29,15 @@ flowchart TD
 | 재획득 | 시간·이동 조건을 만족하는 연속 후보 3건 |
 | 이탈·복귀 | 신뢰 가능한 채택 관측 3건 |
 
-**실제 동작 확인:** 남산 터널 OL07에서 신호 손실 후 DR을 적용하고, 마지막 채택 Fix로부터 15초에 추정을 중단하며, 연속 후보가 충족된 시점에 위치를 재획득합니다. [54초 추정](demo/recovery-ui/ol07-estimating.png) · [63초 중단](demo/recovery-ui/ol07-last-known.png) · [71초 후보](demo/recovery-ui/ol07-recovering.png) · [73초 복구](demo/recovery-ui/ol07-recovered.png). 가상 입력의 독립 평가 84개와 로딩 오류 3개는 [검증 요약](verification.md#최신-구현-검증-요약)에 연결합니다.
+**실제 동작 확인:** 남산 터널 OL07에서 신호 손실 후 DR을 적용하고, 마지막 채택 Fix로부터 15초에 추정을 중단하며, 연속 후보가 충족된 시점에 위치를 재획득합니다. 가상 입력의 독립 평가 84개와 로딩 오류 3개는 [검증 요약](verification.md#최신-구현-검증-요약)에 연결합니다.
+
+| 54초 추정 | 63초 중단 |
+|:---:|:---:|
+| <img src="demo/recovery-ui/ol07-estimating.png" width="176" alt="OL07 54초 DR 추정"> | <img src="demo/recovery-ui/ol07-last-known.png" width="176" alt="OL07 63초 추정 중단"> |
+
+| 71초 후보 | 73초 복구 |
+|:---:|:---:|
+| <img src="demo/recovery-ui/ol07-recovering.png" width="176" alt="OL07 71초 재획득 후보"> | <img src="demo/recovery-ui/ol07-recovered.png" width="176" alt="OL07 73초 정상 복구"> |
 
 기본 가상 재생과 Live 입력 정책은 구분합니다([Live 위치](live-location.md)). 아래는 판정 세부 계약입니다.
 

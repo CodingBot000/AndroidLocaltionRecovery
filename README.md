@@ -29,7 +29,11 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 </p>
 <p align="center">28초 정상 추적 &nbsp; | &nbsp; 54초 GPS 손실·DR 추정 &nbsp; | &nbsp; 73초 정상 복구</p>
 
-실제 OSM 도로 형상에 가상 차량과 GPS 관측을 재생한 앱 실행 화면입니다. **대표 사례(Demos) → OL07 → 5× → 재생(Play)** 으로 주요 판정 흐름을 확인할 수 있습니다. [63초 추정 중단](docs/demo/recovery-ui/ol07-last-known.png) → [71초 재획득 후보](docs/demo/recovery-ui/ol07-recovering.png) → [주행 평가 결과](docs/demo/recovery-ui/ol07-complete-results.png).
+실제 OSM 도로 형상에 가상 차량과 GPS 관측을 재생한 앱 실행 화면입니다. **대표 사례(Demos) → OL07 → 5× → 재생(Play)** 으로 주요 판정 흐름을 확인할 수 있습니다.
+
+| 63초 추정 중단 | 71초 재획득 후보 | 주행 평가 결과 |
+|:---:|:---:|:---:|
+| <img src="docs/demo/recovery-ui/ol07-last-known.png" width="220" alt="OL07 63초 추정 중단"> | <img src="docs/demo/recovery-ui/ol07-recovering.png" width="220" alt="OL07 71초 재획득 후보"> | <img src="docs/demo/recovery-ui/ol07-complete-results.png" width="220" alt="OL07 주행 평가 결과"> |
 
 [시연 및 다른 장애 시나리오](docs/demo.md) · [국내 10개 지도 갤러리](docs/osm-visual-verification.md)
 
