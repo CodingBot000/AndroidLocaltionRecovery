@@ -23,18 +23,78 @@
 
 API 36 ARM64 에뮬레이터를 비행기 모드와 Wi-Fi 꺼짐 상태로 두고 1080×2400 세로 화면을 캡처했다. 각 지도에서 Follow, 두 번 축소한 Free(Mid), 계획 경로를 맞춘 Overview를 확인했다. 확대 수준에 따라 건물 상세, 시설 기호와 주요 도로의 노출이 바뀐다. 세 화면 모두 지도 모서리에 OSM 귀속이 표시된다.
 
-| 지도 | 확인한 요소 | Follow | Mid | Overview |
-|---|---|:---:|:---:|:---:|
-| O01 서울 여의도 | 한글 도로·여의도역과 도심 블록 | <img src="demo/osm/O01-follow.png" width="146" alt="O01 서울 여의도 Follow"> | <img src="demo/osm/O01-mid.png" width="146" alt="O01 서울 여의도 Mid"> | <img src="demo/osm/O01-overview.png" width="146" alt="O01 서울 여의도 Overview"> |
-| O02 성남 판교 나들목 | 램프·고속도로의 곡선과 레벨 | <img src="demo/osm/O02-follow.png" width="146" alt="O02 성남 판교 나들목 Follow"> | <img src="demo/osm/O02-mid.png" width="146" alt="O02 성남 판교 나들목 Mid"> | <img src="demo/osm/O02-overview.png" width="146" alt="O02 성남 판교 나들목 Overview"> |
-| O03 서울 남산 | 실제 터널의 점선과 손실 중 추정 | <img src="demo/osm/O03-follow.png" width="146" alt="O03 서울 남산 Follow"> | <img src="demo/osm/O03-mid.png" width="146" alt="O03 서울 남산 Mid"> | <img src="demo/osm/O03-overview.png" width="146" alt="O03 서울 남산 Overview"> |
-| O04 서울 삼성동 | 간선, 평행 생활도로, 삼성역 | <img src="demo/osm/O04-follow.png" width="146" alt="O04 서울 삼성동 Follow"> | <img src="demo/osm/O04-mid.png" width="146" alt="O04 서울 삼성동 Mid"> | <img src="demo/osm/O04-overview.png" width="146" alt="O04 서울 삼성동 Overview"> |
-| O05 서울 수서 | 상하부 도로와 학교 영역·공원 이름 | <img src="demo/osm/O05-follow.png" width="146" alt="O05 서울 수서 Follow"> | <img src="demo/osm/O05-mid.png" width="146" alt="O05 서울 수서 Mid"> | <img src="demo/osm/O05-overview.png" width="146" alt="O05 서울 수서 Overview"> |
-| O06 부산 수영강 | 하천, 양안을 잇는 교량과 교량 위 추정 | <img src="demo/osm/O06-follow.png" width="146" alt="O06 부산 수영강 Follow"> | <img src="demo/osm/O06-mid.png" width="146" alt="O06 부산 수영강 Mid"> | <img src="demo/osm/O06-overview.png" width="146" alt="O06 부산 수영강 Overview"> |
-| O07 성남 운중동 | 선정한 주거 구간의 건물 외곽과 주차장 | <img src="demo/osm/O07-follow.png" width="146" alt="O07 성남 운중동 Follow"> | <img src="demo/osm/O07-mid.png" width="146" alt="O07 성남 운중동 Mid"> | <img src="demo/osm/O07-overview.png" width="146" alt="O07 성남 운중동 Overview"> |
-| O08 부산 산복도로 | 촘촘한 주거 골목, 굴곡과 연결 도로 | <img src="demo/osm/O08-follow.png" width="146" alt="O08 부산 산복도로 Follow"> | <img src="demo/osm/O08-mid.png" width="146" alt="O08 부산 산복도로 Mid"> | <img src="demo/osm/O08-overview.png" width="146" alt="O08 부산 산복도로 Overview"> |
-| O09 대전 둔산동 | 도심 격자, 공원, 주차장과 주유소 표기 | <img src="demo/osm/O09-follow.png" width="146" alt="O09 대전 둔산동 Follow"> | <img src="demo/osm/O09-mid.png" width="146" alt="O09 대전 둔산동 Mid"> | <img src="demo/osm/O09-overview.png" width="146" alt="O09 대전 둔산동 Overview"> |
-| O10 서울 성수동 | 상업·주거 블록, 한글 도로명과 작은 도로 | <img src="demo/osm/O10-follow.png" width="146" alt="O10 서울 성수동 Follow"> | <img src="demo/osm/O10-mid.png" width="146" alt="O10 서울 성수동 Mid"> | <img src="demo/osm/O10-overview.png" width="146" alt="O10 서울 성수동 Overview"> |
+| 지도 | 확인한 요소 |
+|---|---|
+| O01 서울 여의도 | 한글 도로·여의도역과 도심 블록 |
+| O02 성남 판교 나들목 | 램프·고속도로의 곡선과 레벨 |
+| O03 서울 남산 | 실제 터널의 점선과 손실 중 추정 |
+| O04 서울 삼성동 | 간선, 평행 생활도로, 삼성역 |
+| O05 서울 수서 | 상하부 도로와 학교 영역·공원 이름 |
+| O06 부산 수영강 | 하천, 양안을 잇는 교량과 교량 위 추정 |
+| O07 성남 운중동 | 선정한 주거 구간의 건물 외곽과 주차장 |
+| O08 부산 산복도로 | 촘촘한 주거 골목, 굴곡과 연결 도로 |
+| O09 대전 둔산동 | 도심 격자, 공원, 주차장과 주유소 표기 |
+| O10 서울 성수동 | 상업·주거 블록, 한글 도로명과 작은 도로 |
+
+### O01 서울 여의도
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O01-follow.png" width="146" alt="O01 서울 여의도 Follow"> | <img src="demo/osm/O01-mid.png" width="146" alt="O01 서울 여의도 Mid"> | <img src="demo/osm/O01-overview.png" width="146" alt="O01 서울 여의도 Overview"> |
+
+### O02 성남 판교 나들목
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O02-follow.png" width="146" alt="O02 성남 판교 나들목 Follow"> | <img src="demo/osm/O02-mid.png" width="146" alt="O02 성남 판교 나들목 Mid"> | <img src="demo/osm/O02-overview.png" width="146" alt="O02 성남 판교 나들목 Overview"> |
+
+### O03 서울 남산
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O03-follow.png" width="146" alt="O03 서울 남산 Follow"> | <img src="demo/osm/O03-mid.png" width="146" alt="O03 서울 남산 Mid"> | <img src="demo/osm/O03-overview.png" width="146" alt="O03 서울 남산 Overview"> |
+
+### O04 서울 삼성동
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O04-follow.png" width="146" alt="O04 서울 삼성동 Follow"> | <img src="demo/osm/O04-mid.png" width="146" alt="O04 서울 삼성동 Mid"> | <img src="demo/osm/O04-overview.png" width="146" alt="O04 서울 삼성동 Overview"> |
+
+### O05 서울 수서
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O05-follow.png" width="146" alt="O05 서울 수서 Follow"> | <img src="demo/osm/O05-mid.png" width="146" alt="O05 서울 수서 Mid"> | <img src="demo/osm/O05-overview.png" width="146" alt="O05 서울 수서 Overview"> |
+
+### O06 부산 수영강
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O06-follow.png" width="146" alt="O06 부산 수영강 Follow"> | <img src="demo/osm/O06-mid.png" width="146" alt="O06 부산 수영강 Mid"> | <img src="demo/osm/O06-overview.png" width="146" alt="O06 부산 수영강 Overview"> |
+
+### O07 성남 운중동
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O07-follow.png" width="146" alt="O07 성남 운중동 Follow"> | <img src="demo/osm/O07-mid.png" width="146" alt="O07 성남 운중동 Mid"> | <img src="demo/osm/O07-overview.png" width="146" alt="O07 성남 운중동 Overview"> |
+
+### O08 부산 산복도로
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O08-follow.png" width="146" alt="O08 부산 산복도로 Follow"> | <img src="demo/osm/O08-mid.png" width="146" alt="O08 부산 산복도로 Mid"> | <img src="demo/osm/O08-overview.png" width="146" alt="O08 부산 산복도로 Overview"> |
+
+### O09 대전 둔산동
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O09-follow.png" width="146" alt="O09 대전 둔산동 Follow"> | <img src="demo/osm/O09-mid.png" width="146" alt="O09 대전 둔산동 Mid"> | <img src="demo/osm/O09-overview.png" width="146" alt="O09 대전 둔산동 Overview"> |
+
+### O10 서울 성수동
+
+| Follow | Mid | Overview |
+|:---:|:---:|:---:|
+| <img src="demo/osm/O10-follow.png" width="146" alt="O10 서울 성수동 Follow"> | <img src="demo/osm/O10-mid.png" width="146" alt="O10 서울 성수동 Mid"> | <img src="demo/osm/O10-overview.png" width="146" alt="O10 서울 성수동 Overview"> |
 
 | 여의도 야간 | 성수동 야간 |
 |:---:|:---:|
