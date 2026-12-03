@@ -2,7 +2,7 @@
 
 ## 비교 기준
 
-2026-11-27 KST에 PR #9의 F5 중 G7을 진행했다. 기준 A는 `a732af2dddfb86514fbfa76a6d7971f31e8d23da`, 최종 제품 C는 `ce617de21ffbf5485564c9d7bc589a3b6085c02c`다. 시작 시 PR head `8a2bf5595b01b12b791b955dd367c7af45e3b353`와 C의 제품 소스 및 Gradle 설정이 일치했다. A와 C의 Release 상속 profileable APK를 서로 다른 격리 worktree에서 새로 빌드했다. 두 빌드의 원본 Macrobenchmark APK는 바이트 단위로 일치했다. [PR #9](https://github.com/CodingBot000/AndroidLocaltionRecovery/pull/9)
+2026-11-27 KST에 PR #9의 실기기 검증(F5) 중 콜드 기동, 지도 전환, 가상 주행의 성능 비교(G7)를 진행했다. 기준 A는 `a732af2dddfb86514fbfa76a6d7971f31e8d23da`, 최종 제품 C는 `ce617de21ffbf5485564c9d7bc589a3b6085c02c`다. 시작 시 PR head `8a2bf5595b01b12b791b955dd367c7af45e3b353`와 C의 제품 소스 및 Gradle 설정이 일치했다. A와 C의 Release 상속 profileable APK를 서로 다른 격리 worktree에서 새로 빌드했다. 두 빌드의 원본 Macrobenchmark APK는 바이트 단위로 일치했다. [PR #9](https://github.com/CodingBot000/AndroidLocaltionRecovery/pull/9)
 
 | APK | SHA-256 |
 |---|---|

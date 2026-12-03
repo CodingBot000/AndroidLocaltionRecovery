@@ -4,7 +4,7 @@
 
 ## 설계 요약
 
-별도 APK에서 Android 위치 권한, Foreground Service의 생명주기, 화면 꺼짐·Activity 재생성·권한 철회 시 세션 안전성을 검증합니다.
+실제 위치 수신을 검증하는 별도 Android 앱(Live)에서 위치 권한과 Foreground Service의 시작·종료를 확인합니다. 화면이 꺼지거나 Activity가 재생성되거나 권한이 철회됐을 때는 조건에 맞게 위치 수신이 유지되거나 중단되는지 시험합니다.
 
 ```mermaid
 stateDiagram-v2

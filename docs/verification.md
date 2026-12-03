@@ -9,12 +9,12 @@
 | 검사 | 확인한 결과 | 상세 근거 |
 |---|---|---|
 | 단위 테스트 | UI 후보 JVM·Android 83개 통과 | [UI 검증](recovery-ui-validation.md#f4--성능과-기능-회귀) |
-| 위치 평가 | 최종 제품의 결과 JSON 5종이 기존 평가와 바이트 단위로 일치. 기존 평가는 사례 84개와 로딩 오류 3개를 포함 | [최종 동등성](recovery-ui-validation.md#f4--성능과-기능-회귀) · [기본 합성](evaluation-report.md) · [장시간](extended-evaluation-report.md) · [OSM](osm-evaluation-report.md) · [독립 평가](osm-challenge-report.md) |
+| 위치 평가 | 최종 빌드에서 다시 생성한 위치 평가 결과 파일 5종이 기존 결과와 바이트 단위로 일치. 기존 평가는 위치 판정 사례 84개와 데이터 로딩 오류 사례 3개를 포함 | [최종 동등성](recovery-ui-validation.md#f4--성능과-기능-회귀) · [기본 합성](evaluation-report.md) · [장시간](extended-evaluation-report.md) · [OSM](osm-evaluation-report.md) · [독립 평가](osm-challenge-report.md) |
 | 빌드·Lint·APK | UI 후보의 권한·asset·HTTP 및 Debug 하네스 격리 검사 통과 | [UI 검증](recovery-ui-validation.md#f4--성능과-기능-회귀) |
 | UI 접근성·실행 | API 36 TalkBack, 320×640·글꼴 130% 한국어, 실제 OL07·OL02·OL10·OL13 | [UI 검증](recovery-ui-validation.md) |
 | Live 계측 | API 26·31·33·34·36 에뮬레이터; 원격 API 36 | [Live](live-location.md) · [CI 장애 RCA](compose-slot-table-rca.md) |
 | 저메모리 회귀 | 최종 제품은 API 26·48MiB O10 기동, 전환·재생 20회, 재생성·Live 수명 계측 통과. Live 20회는 이전 저메모리 수정 빌드의 기록 | [최종 제품](recovery-ui-validation.md#f4--성능과-기능-회귀) · [이전 저메모리 수정](#api-26-48mib-o10-수정-재검증) |
-| 실기기 기능 내구 | SM-G975N에서 빌드별 O10 180초×10회와 Reset, 지도 전환·재생 20회, Live 시작·종료 20회 통과. 역순 독립 내구 재시험도 기능 단언 통과 | [실기기 기능 검증 요약](physical-device-validation.md#기능-검증-요약) |
+| 실기기 기능 내구 | SM-G975N에서 각 빌드로 성수동 지도(O10)의 180초 가상 주행과 주행 상태 초기화 10회, 지도 전환·재생 20회, 위치 서비스 시작·종료 20회를 검증. 역순으로 진행한 독립 내구 재시험에서도 기능 검증을 통과 | [실기기 기능 검증 요약](physical-device-validation.md#기능-검증-요약) |
 | CI | 최종 PR/push의 빌드·테스트 및 API 36 Live 계측 통과 | [PR #9 검사](https://github.com/CodingBot000/AndroidLocaltionRecovery/pull/9/checks) |
 
 CI는 JVM·Android 빌드/테스트 및 API 36 Live 계측을 실행합니다. 물리 단말 Macrobenchmark·내구·GPS 시험은 로컬 별도 실행이며 CI 통과가 실기기 성능 검증을 의미하지 않습니다.
@@ -38,8 +38,8 @@ CI는 JVM·Android 빌드/테스트 및 API 36 Live 계측을 실행합니다. �
 |---|---|---|
 | 현재 UI 후보 실기기 성능 | SM-G975N에서 G7 원본 각 9회와 콜드 재시험 두 차례 각 6회. 최종 TTFD +9.0%, G7 **INCONCLUSIVE** | [G7 최초](recovery-ui-physical-g7.md) · [콜드 최종 재시험](recovery-ui-physical-g7-final-cold.md) |
 | 현재 UI 후보 실기기 메모리·내구 | A/C 독립 내구 각 1회에 이어 역순 각 1회, 최초 전환·Live 반복 통과. 반복된 후보 Native Heap PSS 증가는 잔여 위험이다. G8 **INCONCLUSIVE** | [G8 최초](recovery-ui-physical-g8.md) · [G8 최종 재시험](recovery-ui-physical-g8-retest.md) |
-| 현재 UI 후보 실제 GPS·서비스 | A/C Live·직접 요청 모두 fresh fix 미수신. 대기 UI·해제와 A 화면 OFF 세션 유지 확인. 실제 fix 기반 UI, A의 잠금 이후 복귀·UI Stop, C의 전체 수명과 추가 GPS 대조는 미완료. G9 **INCONCLUSIVE** | [G9 최초](recovery-ui-physical-g9.md) · [G9 재시험](recovery-ui-physical-g9-followup.md) |
-| 과거 실기기 Live | `d0b3822`에서 API 31 실내 fresh GPS 및 별도 FGS·listener 해제 20회 | [2026-11-25 검증](real-device-final-validation.md) |
+| 현재 UI 후보 실제 GPS·서비스 | 기준 A와 최종 제품 C 모두 실제 위치 수신 앱과 GPS 제공자에 직접 보낸 요청에서 새 위치를 받지 못함. GPS 수신 대기 화면과 서비스 해제, 기준 A의 화면 꺼짐 중 세션 유지를 확인. 실제 수신 좌표와 화면 표시의 일치 여부, A의 잠금 해제 후 복귀·화면에서 서비스 종료, C의 전체 생명주기와 추가 GPS 대조는 미완료. G9 **INCONCLUSIVE** | [G9 최초](recovery-ui-physical-g9.md) · [G9 재시험](recovery-ui-physical-g9-followup.md) |
+| 과거 실기기 Live | `d0b3822`에서 Android 12(API 31) 실내에서 새 GPS 위치를 수신했고, 별도 반복 시험에서 위치 서비스 시작·종료와 리스너 해제 20회 확인 | [2026-11-25 검증](real-device-final-validation.md) |
 | UI 후보 에뮬레이터 성능 | API 36 A/C 시나리오별 9회 및 최종 주행 각 6회. 주행 Overrun P95 +0.96ms(+0.18%), G3 **PASS** | [이전 측정](recovery-ui-switch-rca.md#f4--최종-제품-성능) · [최종 주행](recovery-ui-emulator-g3-final-ride.md) |
 | 과거 실기기 성능·내구 | 기준선 및 렌더러 후보 시나리오별 9회, O10 180초 × 10회씩. 렌더러 후보 기각 | [실기기 렌더링 A/B](rendering-memory-rca.md) |
 

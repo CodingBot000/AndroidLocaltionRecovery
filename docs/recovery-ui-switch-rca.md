@@ -4,7 +4,7 @@
 
 ## 핵심 분석
 
-지도 전환의 실제 화면 표시와 UIAutomator가 준비 완료를 관측하는 시각을 요청·run ID로 연결했습니다. 파싱, ReplaySession 준비, Compose 배치, 지도 draw 및 SurfaceFlinger present와 접근성 관측을 구분해, 이전 UI 후보의 큰 외부 지연이 어느 구간에 집중되는지 확인했습니다.
+지도가 화면에 처음 표시된 시점과 UIAutomator가 접근성 정보로 지도 준비 완료를 감지한 시점을 각 전환 요청과 연결했습니다. 파싱, ReplaySession 준비, Compose 배치, 지도 draw 및 SurfaceFlinger present와 접근성 관측을 구분해, 이전 UI 후보의 큰 외부 지연이 어느 구간에 집중되는지 확인했습니다.
 
 | 동일 B 빌드의 진단 대조 (각 3회, 중앙값) | 기본 | 접근성 캐시 제거 |
 |---|---:|---:|

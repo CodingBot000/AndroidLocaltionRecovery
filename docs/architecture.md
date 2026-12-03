@@ -2,7 +2,7 @@
 
 [README](../README.md) · [위치 알고리즘](algorithm.md) · [지도 렌더링](korea-map-design.md) · [Live 위치](live-location.md) · [HTTP 실험](network-reliability.md)
 
-위치 판단을 순수 Kotlin 엔진에 두고 Android 플랫폼과 Compose 표현 계층을 독립적으로 교체·검증할 수 있도록 설계했습니다. 기본 재생 앱·Live 위치 앱·HTTP 실험의 실행 경계를 분리하고 Gradle에서 선언 의존성을 검사합니다.
+위치 판단을 순수 Kotlin 엔진에 두고 Android 플랫폼과 Compose 표현 계층을 독립적으로 교체·검증할 수 있도록 설계했습니다. 가상 주행을 재생하는 기본 앱, 실제 위치를 수신하는 별도 Android 앱(Live), 독립 JVM의 HTTP 장애 실험을 실행 환경별로 분리하고 Gradle에서 모듈 의존성을 검사합니다.
 
 ## 전체 9개 모듈
 

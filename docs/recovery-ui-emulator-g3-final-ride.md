@@ -2,7 +2,7 @@
 
 ## 범위와 원본 계측
 
-2026-11-27 KST에 기준 A `a732af2dddfb86514fbfa76a6d7971f31e8d23da`와 최종 후보 C `ce617de21ffbf5485564c9d7bc589a3b6085c02c`를 비교했다. 시작 PR head는 `cceeea69c6eaa228050d7c075949630525985b81`이었다. 이번 실행은 G3의 O10 주행만 다룬다. 기존 에뮬레이터 콜드 기동·지도 전환과 실기기 G7·G8·G9 기록을 유지했다. [이전 에뮬레이터 측정](recovery-ui-switch-rca.md#f4--최종-제품-성능)
+2026-11-27 KST에 기준 A `a732af2dddfb86514fbfa76a6d7971f31e8d23da`와 최종 후보 C `ce617de21ffbf5485564c9d7bc589a3b6085c02c`를 비교했다. 시작 PR head는 `cceeea69c6eaa228050d7c075949630525985b81`이었다. 이번 G3 재시험에서는 성수동 지도(O10)의 가상 주행 중 프레임 처리 시간과 표시 시한 초과를 비교했다. 기존 에뮬레이터 콜드 기동·지도 전환과 실기기 G7·G8·G9 기록을 유지했다. [이전 에뮬레이터 측정](recovery-ui-switch-rca.md#f4--최종-제품-성능)
 
 이전과 같은 `LocationRecoveryComposeRCA36`의 API 36 ARM64·SwiftShader를 사용했다. 화면 1,080×2,400·density 420·60Hz, 앱 `ko-KR`, 글꼴 1.0, 세 애니메이션 배율 0, 비행기 모드 OFF·Wi-Fi ON, 에뮬레이션 AC 전원·배터리 100%·25°C·thermal status 0을 확인했다. 기존 AVD에서 한 대만 띄우고 동일한 네 세트 동안 유지했다. 에뮬레이터는 버전 37.1.11.0이고 게스트는 4 vCPU 및 실제 할당 RAM 2,560MiB였다.
 

@@ -6,7 +6,7 @@
 
 | 관찰 | 조치와 판정 |
 |---|---|
-| 원격 API 36 계측 실패 | 최초 WrongThread 예외와 종료 시 SlotTable 예외를 분리 |
+| 원격 API 36 계측 실패 | 백그라운드 스레드에서 UI를 갱신할 때 발생한 최초 오류(WrongThread)와 화면 종료 중 발생한 Compose 내부 상태 오류(SlotTable)를 분리 |
 | 테스트 클록과 UI 준비 동기화 | `StandardTestDispatcher` 명시, 서비스 활성 상태와 실제 Start UI 준비를 함께 확인 |
 | 수정 범위 | Live androidTest에 한정; 운영 코드·Runtime 의존성 유지 |
 | 회귀 | 로컬 API 36 ARM64에서 원본 3개를 5회 통과; 전체 원인과 발생 확률을 단정하지 않음 |

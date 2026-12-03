@@ -2,7 +2,7 @@
 
 2026-11-25 KST에 Android 12(API 31) 테스트 단말에서 재검증했다. 운영 소스 기준은 main `d0b3822`이며, 비교 성능 기준은 `653e311`에 기존 벤치마크용 지도 선택 어댑터를 적용한 APK다. 실기기 진단과 장시간 시나리오는 opt-in androidTest에 배치했다. [기준선 CI](https://github.com/CodingBot000/AndroidLocaltionRecovery/actions/runs/45595529668)
 
-**종합 상태: PARTIAL.** 당시 실내 GPS 경로, 실기기 성능과 장시간 합성 재생의 측정을 완료했다. 과거 GPS 무수신 원인은 미확정이며 전력 A/B는 미실행이다. 이 문서는 해당 날짜의 검증 결과를 보존한다. [후속 2026-11-26 렌더링·메모리 A/B](rendering-memory-rca.md) · [실기기 검증 범위](physical-device-validation.md)
+**종합 상태: PARTIAL.** 이전 빌드 `d0b3822`에서 실내의 새 GPS 위치를 수신했고, 실기기 성능 및 장시간 가상 주행을 측정했다. 과거 GPS 무수신 원인은 미확정이며 전력 A/B는 미실행이다. 이 문서는 해당 날짜의 검증 결과를 보존한다. [후속 2026-11-26 렌더링·메모리 A/B](rendering-memory-rca.md) · [실기기 검증 범위](physical-device-validation.md)
 
 | 게이트 | 결과 | 범위 |
 |---|---|---|

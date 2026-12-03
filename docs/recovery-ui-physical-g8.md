@@ -4,7 +4,7 @@
 
 2026-11-27 KST에 SM-G975N(Android 12/API 31, Exynos 9820, ARM64)에서 기준 A `a732af2dddfb86514fbfa76a6d7971f31e8d23da`와 제품 C `ce617de21ffbf5485564c9d7bc589a3b6085c02c`를 비교했다. 시작 시 PR #9 head는 `ba486001078864e6edb9e3909885e0f7113085a8`였으며 C와 제품 소스 및 빌드 설정이 일치했다. 서로 다른 격리 worktree에서 앱·계측 및 Live·계측 Debug APK를 빌드했다. `PhysicalOsmEnduranceTest`, `PlatformReplayStressTest`, `PhysicalLocationDiagnosticsTest`의 소스는 두 비교점에서 일치했다. [G7 실기기 성능](recovery-ui-physical-g7.md)
 
-단말은 USB 충전 상태였으며 화면 오버라이드는 1,080×2,280, density는 420, 글꼴 배율은 1.1, 시스템 언어는 `ko-KR,en-US`였다. 내구와 오프라인 전환 시험은 동의한 비행기 모드 ON·Wi-Fi OFF에서 실행했다. 각각의 오프라인 시험이 끝난 뒤 비행기 모드 OFF·Wi-Fi ON을 복원했다. Live 반복 시험은 원래 위치 스위치를 유지하고 동의한 정밀·대략 위치 권한만 임시 부여했다. 선택한 Live 메서드는 O01 10회와 O10 10회의 서비스 시작·종료와 해제를 검증한다. G9 실제 GPS 수신 시험은 **NOT_RUN**이다.
+단말은 USB 충전 상태였으며 화면 오버라이드는 1,080×2,280, density는 420, 글꼴 배율은 1.1, 시스템 언어는 `ko-KR,en-US`였다. 내구와 오프라인 전환 시험은 동의한 비행기 모드 ON·Wi-Fi OFF에서 실행했다. 각각의 오프라인 시험이 끝난 뒤 비행기 모드 OFF·Wi-Fi ON을 복원했다. 위치 서비스 시작·종료 반복 시험은 원래 위치 스위치를 유지하고 동의한 정밀·대략 위치 권한만 임시 부여했다. 선택한 Live 메서드는 O01 10회와 O10 10회의 서비스 시작·종료와 해제를 검증한다. G9 실제 GPS 수신 시험은 **NOT_RUN**이다.
 
 기존 설치 APK 6개와 측정 미디어 파일 13개를 실제 파일로 백업하고 SHA-256을 남겼다. 테스트 APK는 동일한 서명을 확인하고 기존 앱 데이터 디렉터리를 유지하는 `install -r`로 교체했다. 단말 설정, 홈 화면, Live 위치 권한과 중단 상태 파일도 기록했다.
 

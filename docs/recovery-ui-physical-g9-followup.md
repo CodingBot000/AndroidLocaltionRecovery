@@ -2,7 +2,7 @@
 
 ## 시작 상태
 
-2026-11-27 KST에 기존 [G9 관측](recovery-ui-physical-g9.md)의 미완료 범위를 이어서 확인했다. 기준 A `a732af2dddfb86514fbfa76a6d7971f31e8d23da`, 후보 C `ce617de21ffbf5485564c9d7bc589a3b6085c02c`, 시작 PR head `1ff8bf8e67243e9157b58dd8a0eb970a3766b54b`를 사용했다. [이전 익명화 관측](benchmarks/sm-g975n-pr9-g9.json)은 그대로 보존했다.
+2026-11-27 KST에 [이전 실기기 GPS·위치 서비스 시험](recovery-ui-physical-g9.md)에서 마치지 못한 화면 꺼짐·잠금 이후 세션 유지와 실제 GPS 수신 범위를 다시 확인했다. 기준 A `a732af2dddfb86514fbfa76a6d7971f31e8d23da`, 후보 C `ce617de21ffbf5485564c9d7bc589a3b6085c02c`, 시작 PR head `1ff8bf8e67243e9157b58dd8a0eb970a3766b54b`를 사용했다. [이전 익명화 관측](benchmarks/sm-g975n-pr9-g9.json)은 그대로 보존했다.
 
 사용자가 단말을 잠금 해제한 뒤 ADB에서 잠금 화면이 보이지 않고 런처가 전면에 있음을 확인했다. 이로써 이전 시험의 홈 화면 복원을 확인했다. 시작 시 `dumpsys window policy`의 `secure` 표시는 false였지만 본 시험의 Wake 직후에는 true였다. 이 값만으로 보안 잠금 설정이 꺼졌다고 판단할 수 없었다. 보안 설정은 시험에서 변경하지 않았다.
 
