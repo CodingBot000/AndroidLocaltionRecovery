@@ -22,9 +22,9 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 
 ## 시연 영상
 
-**[▶ 시연 영상 보기 · YouTube Shorts](https://youtube.com/shorts/Pe9VPHc8J6E?feature=share)**
+**[▶ 시연 영상 보기 · YouTube](https://youtu.be/nnhd8XwGwLA)**
 
-<a href="https://youtube.com/shorts/Pe9VPHc8J6E?feature=share"><img src="https://i.ytimg.com/vi/Pe9VPHc8J6E/hqdefault.jpg" width="320" alt="Location Recovery Lab 시연 영상 썸네일"></a>
+<a href="https://youtu.be/nnhd8XwGwLA"><img src="https://i.ytimg.com/vi/nnhd8XwGwLA/hqdefault.jpg" width="320" alt="Location Recovery Lab 시연 영상 썸네일"></a>
 
 ## 대표 시연 · 남산 터널 OL07
 
