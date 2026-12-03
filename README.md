@@ -20,6 +20,12 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 
 성능 수치는 각 최적화 당시의 명시된 환경과 비교 빌드에서 측정한 결과입니다.
 
+## 시연 영상
+
+**[▶ 시연 영상 보기 · YouTube Shorts](https://youtube.com/shorts/Pe9VPHc8J6E?feature=share)**
+
+<a href="https://youtube.com/shorts/Pe9VPHc8J6E?feature=share"><img src="https://i.ytimg.com/vi/Pe9VPHc8J6E/hqdefault.jpg" width="320" alt="Location Recovery Lab 시연 영상 썸네일"></a>
+
 ## 대표 시연 · 남산 터널 OL07
 
 <p align="center">
@@ -34,11 +40,6 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 | 63초 추정 중단 | 71초 재획득 후보 | 주행 평가 결과 |
 |:---:|:---:|:---:|
 | <img src="docs/demo/recovery-ui/ol07-last-known.png" width="220" alt="OL07 63초 추정 중단"> | <img src="docs/demo/recovery-ui/ol07-recovering.png" width="220" alt="OL07 71초 재획득 후보"> | <img src="docs/demo/recovery-ui/ol07-complete-results.png" width="220" alt="OL07 주행 평가 결과"> |
-
-<p align="center">
-  <a href="https://youtube.com/shorts/Pe9VPHc8J6E?feature=share"><img src="https://i.ytimg.com/vi/Pe9VPHc8J6E/hqdefault.jpg" width="320" alt="Location Recovery Lab 시연 영상 썸네일"></a><br>
-  <a href="https://youtube.com/shorts/Pe9VPHc8J6E?feature=share">▶ 시연 영상 보기 · YouTube Shorts</a>
-</p>
 
 [시연 및 다른 장애 시나리오](docs/demo.md) · [국내 10개 지도 스크린샷 기반 갤러리](docs/osm-visual-verification.md)
 
