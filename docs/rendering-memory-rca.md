@@ -1,6 +1,6 @@
 # OSM 렌더링과 반복 재생 메모리 조사
 
-SM-G975N에서 기준선과 후보의 렌더링 및 30분 재생을 검증해 최적화 후보의 채택 여부를 판단했습니다. 두 점을 잇는 직선 도로를 그리는 방식을 바꾼 후보는 지도 전환 중 프레임 CPU 처리 시간과 재생 후 유휴 메모리(PSS)를 줄였습니다. 콜드 기동 완료가 늦어지고 주행 중 프레임 표시 시한 초과 폭이 커져 기존 렌더러를 유지했습니다. [익명화 집계](benchmarks/sm-g975n-render-memory-optimization.json)
+SM-G975N에서 기준선과 후보의 렌더링 및 30분 재생을 검증해 최적화 후보의 채택 여부를 판단했습니다. 두 점을 잇는 직선 도로를 그리는 방식을 바꾼 후보는 지도 전환 중 프레임 CPU 처리 시간과 재생 후 유휴 메모리(PSS)를 줄였습니다. Cold Start TTFD 중앙값과 주행 Frame Overrun P95가 증가해 기존 렌더러를 유지했습니다. [익명화 집계](benchmarks/sm-g975n-render-memory-optimization.json)
 
 ## 핵심 판단
 
@@ -9,9 +9,9 @@ SM-G975N에서 기준선과 후보의 렌더링 및 30분 재생을 검증해 �
 | 전환 Frame CPU P95 | 92.5ms | 62.0ms | 감소 |
 | 전환 Frame Overrun P95 | 79.2ms | 73.5ms | 개선 목표 20% 미달 |
 | 주행 Frame Overrun P95 | 68.5ms | 85.0ms | 회귀 |
-| 콜드 TTFD 중앙값 | 1,388.2ms | 1,808.9ms | 회귀 |
+| Cold Start TTFD 중앙값 | 1,388.2ms | 1,808.9ms | 회귀 |
 | 유휴 120초 전체 PSS | 389,423KiB | 363,655KiB | 개선 목표 15% 미달 |
-| 유휴 120초 네이티브 힙 PSS | 109,902KiB | 102,223KiB | 개선 목표 20% 미달 |
+| 유휴 120초 Native Heap PSS | 109,902KiB | 102,223KiB | 개선 목표 20% 미달 |
 
 **후보 기각:** 기존 제품 렌더러는 유지합니다. 당시 실험의 종합 상태는 PARTIAL입니다. 렌더링은 같은 실기기에서 시나리오별 9회, 메모리 내구는 빌드별 180초 × 10회(독립 내구 실행 1회)씩 순차 측정했습니다. 측정 순서에 따른 환경 편향이 남으며 앱 CPU·프레임 차이의 인과와 반복 PSS 증가 기전은 미확정입니다.
 
@@ -31,7 +31,7 @@ SM-G975N에서 기준선과 후보의 렌더링 및 30분 재생을 검증해 �
 | 지표 | 과거 H | 과거 d0b3822 | 이번 A |
 |---|---:|---:|---:|
 | O10 콜드 TTID 중앙값 | 545.1ms | 464.3ms | 586.6ms |
-| O10 콜드 TTFD 중앙값 | 1,871.8ms | 1,343.9ms | 1,388.2ms |
+| O10 Cold Start TTFD 중앙값 | 1,871.8ms | 1,343.9ms | 1,388.2ms |
 | O10→O07 지도 준비 중앙값 | 661.9ms | 670.2ms | 669.6ms |
 | 지도 전환 Frame CPU P95 | 61.6ms | 91.0ms | 92.5ms |
 | 지도 전환 Frame Overrun P95 | 47.9ms | 81.3ms | 79.2ms |
@@ -42,7 +42,7 @@ SM-G975N에서 기준선과 후보의 렌더링 및 30분 재생을 검증해 �
 
 지도 준비 시간은 과거와 비슷했고 전환의 느린 프레임은 다시 관측됐다. 주행 P95는 과거 d0b3822의 상승을 이번 A에서 재현하지 못했다. A의 주행 Overrun P99는 100.4ms로, 일부 프레임의 지연은 남았고 89개 원시 표본에 모두 양수 overrun이 있었다. TTID 변화에는 실행 간 환경 변동도 포함될 수 있다. d0b3822와 A를 비교한 생산 소스 범위에서 앱·지도 구현 변경은 없었다.
 
-AndroidX 지표에 포함된 원시 표본과 FrameTimeline의 앱 surface token은 별개의 집계다. 앱 프로세스와 MainActivity surface에서 토큰과 expected 행을 짝지었고, SurfaceFlinger는 display token으로 연결했다. UI와 RenderThread의 sched 구간은 `measureBlock`과의 교집합을 합산했다. 종료 시각 정보가 빠진 actual 행을 시간 분포에 보간하는 방법은 사용하지 않았다. 한 trace에는 여러 계층의 slice가 중첩될 수 있어 함수별 벽시계 시간을 중복 합산하지 않는다. [Macrobenchmark 프레임 지표](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics) · [Perfetto FrameTimeline](https://perfetto.dev/docs/data-sources/frametimeline)
+AndroidX 지표에 포함된 원시 표본과 FrameTimeline의 앱 surface token은 별개의 집계다. 앱 프로세스와 MainActivity surface에서 토큰과 expected 행을 짝지었고, SurfaceFlinger는 display token으로 연결했다. UI Thread와 RenderThread의 sched 구간은 `measureBlock`과의 교집합을 합산했다. 종료 시각 정보가 빠진 actual 행을 시간 분포에 보간하는 방법은 사용하지 않았다. 한 trace에는 여러 계층의 slice가 중첩될 수 있어 함수별 벽시계 시간을 중복 합산하지 않는다. [Macrobenchmark 프레임 지표](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics) · [Perfetto FrameTimeline](https://perfetto.dev/docs/data-sources/frametimeline)
 
 | 전환·주행 trace 집계 | H | A |
 |---|---:|---:|
@@ -71,7 +71,7 @@ A의 완료된 3세트를 그대로 사용했다. B는 `e9e406d`의 후보를 �
 | 지표 | A | B | 변화 |
 |---|---:|---:|---:|
 | O10 콜드 TTID 중앙값 | 586.6ms | 616.6ms | +5.1% |
-| O10 콜드 TTFD 중앙값 | 1,388.2ms | 1,808.9ms | +30.3% |
+| O10 Cold Start TTFD 중앙값 | 1,388.2ms | 1,808.9ms | +30.3% |
 | O10→O07 지도 준비 중앙값 | 669.6ms | 657.2ms | −1.8% |
 | 전환 Frame CPU P95 | 92.5ms | 62.0ms | −33.0% |
 | 전환 Frame Overrun P95 | 79.2ms | 73.5ms | −7.2% |
@@ -80,13 +80,13 @@ A의 완료된 3세트를 그대로 사용했다. B는 `e9e406d`의 후보를 �
 
 Frame P95는 프레임 원시 표본을 합산한 nearest-rank 값이다. 전환 표본은 A 102개·B 93개, 주행은 A 89개·B 116개였다. 전환의 반복별 Overrun P95 중앙값은 79.1→48.0ms였다. 합산 P95 개선은 목표 20%에 미달했다. A/B 각각 18개의 프레임 trace에서 expected/actual 연결을 확인했다. 전환의 App Deadline Missed는 50/119→32/103, 주행은 597/709→592/713이었다. AndroidX overrun과 FrameTimeline 앱 토큰은 집계 대상과 정의가 다르다.
 
-전환의 UI 스레드 실행 시간 중앙값은 402.6→179.1ms였고, 주행은 1,381.7→1,370.4ms였다. 주행 RenderThread는 3,238.7→3,295.0ms였다. 후보는 전환 프레임 일부의 비용을 줄이는 효과와 함께 시작 및 주행 지연을 관측했으므로 채택 기준을 충족하지 못했다.
+전환의 UI Thread 실행 시간 중앙값은 402.6→179.1ms였고, 주행은 1,381.7→1,370.4ms였다. 주행 RenderThread는 3,238.7→3,295.0ms였다. 후보는 전환 프레임 일부의 비용을 줄이는 효과와 함께 시작 및 주행 지연을 관측했으므로 채택 기준을 충족하지 못했다.
 
 ## 실기기 기준선 메모리
 
 SM-G975N의 Debug 빌드에서 O10을 처음부터 1×로 10회 재생했다. 같은 프로세스에서 실제 주행 시간이 총 1,801.213초였다. 마지막 초기화 120초 뒤까지 표본 62개를 확보했고, O01·O10 전환과 재생 20회 및 Activity 재생성도 통과했다. 온도는 26.8–27.9°C였고 열 상태는 17회 관측에서 모두 0이었다. 앞서 4회까지만 진행한 실행을 별도 보존했다. 이번 10회 시험 뒤 비행기 모드 OFF와 Wi‑Fi ON 복원을 확인했다.
 
-| 관측 지점 | 전체 PSS | 네이티브 힙 PSS | Java 사용 힙 | Graphics |
+| 관측 지점 | 전체 PSS | Native Heap PSS | Java 사용 힙 | Graphics |
 |---|---:|---:|---:|---:|
 | 1회 준비 | 227,220KiB | 31,940KiB | 50,017KiB | 47,307KiB |
 | 1회 완료 | 393,791KiB | 86,768KiB | 62,439KiB | 144,563KiB |
@@ -94,7 +94,7 @@ SM-G975N의 Debug 빌드에서 O10을 처음부터 1×로 10회 재생했다. �
 | 10회 초기화 | 417,879KiB | 107,402KiB | 55,241KiB | 153,703KiB |
 | 10회 초기화 후 120초 | 389,423KiB | 109,902KiB | 55,273KiB | 121,587KiB |
 
-전체 PSS 최대 관측치는 425,001KiB다. 2–10회 완료 시점의 전체 PSS 중앙값은 408,171KiB였고, Theil–Sen 기울기는 회차당 2,622.25KiB였다. 마지막 초기화에서 유휴 120초까지 PSS가 28,456KiB 줄었다. 마지막 표본에서 네이티브 할당 API가 0으로 보고한 값은 측정 불가로 남겼으며 네이티브 힙 PSS는 별도로 관측했다.
+전체 PSS 최대 관측치는 425,001KiB다. 2–10회 완료 시점의 전체 PSS 중앙값은 408,171KiB였고, Theil–Sen 기울기는 회차당 2,622.25KiB였다. 마지막 초기화에서 유휴 120초까지 PSS가 28,456KiB 줄었다. 마지막 표본에서 네이티브 할당 API가 0으로 보고한 값은 측정 불가로 남겼으며 Native Heap PSS는 별도로 관측했다.
 
 ## 실기기 메모리 A/B
 
@@ -108,15 +108,15 @@ B도 같은 Debug 계측 APK로 단일 프로세스에서 O10 1× 180초 재생�
 | 10회 완료 전체 PSS | 415,171KiB | 421,384KiB |
 | 마지막 Reset→유휴 120초 전체 PSS 감소량 | 28,456KiB | 37,629KiB |
 | 유휴 120초 전체 PSS | 389,423KiB | 363,655KiB |
-| 유휴 120초 네이티브 힙 PSS | 109,902KiB | 102,223KiB |
+| 유휴 120초 Native Heap PSS | 109,902KiB | 102,223KiB |
 | 유휴 120초 Java 사용 힙 | 55,273KiB | 43,116KiB |
 | 유휴 120초 Graphics | 121,587KiB | 123,159KiB |
 
-유휴 전체 PSS는 6.6%, 네이티브 힙 PSS는 7.0% 감소했다. 목표는 각각 15%, 20%였다. 완료 단계의 PSS 중앙값과 회차별 기울기는 B에서 늘었으므로 감소 효과는 유휴 시점에 집중됐다. 전체 PSS, allocator의 가중 샘플, Java 힙과 Graphics는 각 측정 정의에 따라 해석했다. 두 내구 시험 뒤 비행기 모드와 Wi‑Fi 복원을 확인했다.
+유휴 전체 PSS는 6.6%, Native Heap PSS는 7.0% 감소했다. 목표는 각각 15%, 20%였다. 완료 단계의 PSS 중앙값과 회차별 기울기는 B에서 늘었으므로 감소 효과는 유휴 시점에 집중됐다. 전체 PSS, allocator의 가중 샘플, Java 힙과 Graphics는 각 측정 정의에 따라 해석했다. 두 내구 시험 뒤 비행기 모드와 Wi‑Fi 복원을 확인했다.
 
 ## 실기기 Live 반복
 
-A와 B는 각각 O01 10회와 O10 10회의 시작·종료를 통과했다. 각 종료에서 FGS 종료, 위치 리스너 등록 해제, 새 세션 토큰을 확인했다. 임시 위치 권한은 두 시험 뒤 원래 상태로 복원됐다.
+A와 B는 각각 O01 10회와 O10 10회의 시작·종료를 통과했다. 각 종료에서 FGS 종료, `LocationListener` 등록 해제, 새 세션 토큰을 확인했다. 임시 위치 권한은 두 시험 뒤 원래 상태로 복원됐다.
 
 | 같은 지도와 관측 지점 | A | B |
 |---|---:|---:|
@@ -124,7 +124,7 @@ A와 B는 각각 O01 10회와 O10 10회의 시작·종료를 통과했다. 각 �
 | O10 Stop 완료 시간 중앙값 | 878.0ms | 812.5ms |
 | O01 10회차 Stop 직후 전체 PSS | 184,794KiB | 195,348KiB |
 | O10 20회차 Stop 직후 전체 PSS | 283,671KiB | 295,738KiB |
-| O10 20회차 Stop 직후 네이티브 힙 PSS | 80,128KiB | 88,365KiB |
+| O10 20회차 Stop 직후 Native Heap PSS | 80,128KiB | 88,365KiB |
 
 Stop 시간에는 UI 탐색·터치와 상태 폴링이 포함된다. 각 PSS 값은 동일 지도와 회차의 단일 시점 표본이다. [Live 회차별 관측](benchmarks/sm-g975n-render-memory-optimization.json)
 

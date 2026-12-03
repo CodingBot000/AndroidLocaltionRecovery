@@ -254,7 +254,7 @@ Android 계측 10건은 API 36 에뮬레이터에서 통과했다. 세로 회귀
 - 기존 fixture 23개 SHA-256, 합성 지도 재생성과 10개 도로망 검증, 국내 OSM 출처·hash를 통과했다. 평가 사례 84개와 로드 오류 3개 검사가 통과했다. legacy·extended·OSM·challenge 평가 JSON은 저장된 원본과 바이트 단위로 일치했다.
 - API 34에서 기본 앱 세로·오프라인 계측 **10개**와 O01/O10 지도 전환·재생 20회 계측 **1개**가 통과했다. 180초 합성 주행은 1×에서 180,010ms가 걸렸다.
 - API 31·33·34·36의 Live 계측에서 lifecycle 검사 3건씩 통과했다. Android 12의 대략적 권한 선택과 원시 FGS도 시스템 UI에서 통과했다. API 36에서 별도로 위치 권한 거절·대략 허용·정밀 철회, 위치 스위치, 알림 거절 및 알림 Stop, 시스템 Task Manager 정지 명령·force-stop·SIGKILL·재부팅을 확인했다.
-- API 26은 두 환경의 결과를 보존했다. 48MiB 힙에서 기존 O10 기동 OOM과 Live 대형 지도 오류를 재현했다. 수정 뒤 같은 48MiB에서 기본 앱 2건과 Live lifecycle 2건이 통과했다. API 30+ mock provider 검사는 API 26에서 건너뛰었다.
+- API 26은 두 환경의 결과를 보존했다. 48MiB 앱 Heap에서 기존 O10 기동 OOM과 Live 대형 지도 오류를 재현했다. 수정 뒤 같은 48MiB에서 기본 앱 2건과 Live lifecycle 2건이 통과했다. API 30+ mock provider 검사는 API 26에서 건너뛰었다.
 - [Live 재현](live-location.md) · [HTTP 장애 매트릭스](network-reliability.md) · [ANR·Crash·heap 조사](stability-investigation.md) · [정규화 측정 원본](benchmarks/platform-reliability.json)
 
 ```bash
@@ -277,7 +277,7 @@ python3 -B tools/check_platform_apks.py --live-debug live/build/outputs/apk/debu
 | 지표 | 기준선 | 최종 |
 |---|---:|---:|
 | O10 콜드 TTID 중앙값 | 386.318ms | 386.305ms |
-| O10 콜드 TTFD 중앙값 | 1,283.290ms | 1,252.978ms |
+| O10 Cold Start TTFD 중앙값 | 1,283.290ms | 1,252.978ms |
 | O10→O07 전환 프레임 CPU P95 | 111.3ms | 66.4ms |
 | O10 1× 주행·카메라 프레임 CPU P95 | 389.8ms | 375.7ms |
 | O10 1× 주행·카메라 프레임 시한 초과 P95 | 574.4ms | 540.0ms |
@@ -290,9 +290,9 @@ JVM의 HTTP 정상 이탈 테스트는 25ms, 헤더/바디 timeout을 포함한 
 
 ### API 26 48MiB O10 수정 재검증
 
-2026-11-25에 같은 API 26 ARM64 에뮬레이터를 1,536MiB RAM과 48MiB ART 앱 힙으로 재기동했다. 두 앱의 계측에서 `Runtime.maxMemory()`가 50,331,648바이트인지 확인했다. 기준선 `68a2998`의 O10 콜드 기동에서 ART OOM을 재현했다. 스트리밍만 적용한 중간 빌드에서는 O10 기동이 통과했고, Live 반복 중 시스템 메모리 압박으로 커널이 앱을 종료했다.
+2026-11-25에 같은 API 26 ARM64 에뮬레이터를 1,536MiB RAM과 48MiB ART 앱 Heap으로 재기동했다. 두 앱의 계측에서 `Runtime.maxMemory()`가 50,331,648바이트인지 확인했다. 기준선 `68a2998`의 O10 콜드 기동에서 ART OOM을 재현했다. Streaming JSON Parsing만 적용한 중간 빌드에서는 O10 기동이 통과했고, Live 반복 중 시스템 메모리 압박으로 커널이 앱을 종료했다.
 
-지도 로더는 한 번에 JSON 항목 하나를 변환하고 읽은 바이트에서 SHA-256과 용량을 계산한다. 같은 Android 8 힙 조건에서는 전체 지도 레이어를 소프트웨어 캔버스의 뷰포트 비트맵 하나에 그리고 재사용한다. Live 반복 중 1초 간격 네이티브 힙 PSS 최대 관측값은 스트리밍만 적용했을 때 336,244KiB(13개 표본), 두 수정 적용 뒤 15,834KiB(12개 표본)였다. [측정 원본](benchmarks/platform-reliability.json)
+지도 로더는 한 번에 JSON 항목 하나를 변환하고 읽은 바이트에서 SHA-256과 용량을 계산한다. 같은 Android 8의 앱 Heap 조건에서는 전체 지도 레이어를 소프트웨어 캔버스의 뷰포트 비트맵 하나에 그리고 재사용한다. Live 반복 중 1초 간격 Native Heap PSS 최대 관측값은 Streaming JSON Parsing만 적용했을 때 336,244KiB(13개 표본), 두 수정 적용 뒤 15,834KiB(12개 표본)였다. [측정 원본](benchmarks/platform-reliability.json)
 
 | 환경 | 검사 | 결과 |
 |---|---|---|

@@ -50,7 +50,7 @@ P17–P24의 비교이며 P25–P32와 기준선이 다릅니다. Android는 API
 
 ## Perfetto 관찰
 
-양쪽 O10 주행 벤치마크의 두 번째 trace에서 `measureBlock`에 있는 앱 surface frame과 스케줄 실행을 확인했다. UI 스레드 실행 시간은 543.83→492.53ms였고 RenderThread는 8,959.32→8,514.30ms였다. 기준선과 후속 trace에 `App Deadline Missed` 및 `SurfaceFlinger CPU Deadline Missed`가 반복해서 나왔다. 이 표본에서 가장 많은 실행 시간은 RenderThread에 있었으며, 지도 레이어별 함수 비용은 별도 계측하지 않았다. trace 원본은 로컬 `build/reports/map-refactor/{baseline,after}-ride.perfetto-trace`에 보존했다.
+양쪽 O10 주행 벤치마크의 두 번째 trace에서 `measureBlock`에 있는 앱 surface frame과 스케줄 실행을 확인했다. UI Thread 실행 시간은 543.83→492.53ms였고 RenderThread는 8,959.32→8,514.30ms였다. 기준선과 후속 trace에 `App Deadline Missed` 및 `SurfaceFlinger CPU Deadline Missed`가 반복해서 나왔다. 이 표본에서 가장 많은 실행 시간은 RenderThread에 있었으며, 지도 레이어별 함수 비용은 별도 계측하지 않았다. trace 원본은 로컬 `build/reports/map-refactor/{baseline,after}-ride.perfetto-trace`에 보존했다.
 
 ## JVM 도로 매칭
 

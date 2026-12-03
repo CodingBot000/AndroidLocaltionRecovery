@@ -21,7 +21,7 @@ stateDiagram-v2
 
 Home·화면 잠금·Activity 재생성 중 서비스가 세션을 유지합니다. 시스템 종료 후 자동 재시작하지 않고 다음 실행에서 중단을 알립니다.
 
-**검증한 기능:** API 26·31·33·34·36 에뮬레이터에서 위치 권한과 서비스 생명주기를 계측했습니다. 2026-11-27 SM-G975N의 `ce617de`에서 Live 시작·종료 20회와 마지막 Stop 뒤 서비스·활성 리스너 해제를 확인했습니다. [실기기 자원 해제](recovery-ui-physical-g8.md#지도-전환재생과-live-해제) · [권한별 동작](#android-권한과-세션).
+**검증한 기능:** API 26·31·33·34·36 에뮬레이터에서 위치 권한과 서비스 생명주기를 계측했습니다. 2026-11-27 SM-G975N의 `ce617de`에서 Live 시작·종료 20회와 마지막 Stop 뒤 서비스·활성 `LocationListener` 해제를 확인했습니다. [실기기 자원 해제](recovery-ui-physical-g8.md#지도-전환재생과-live-해제) · [권한별 동작](#android-권한과-세션).
 
 ## 실행 방법
 
@@ -64,7 +64,7 @@ Release에는 OSM 지도·출처·카탈로그·투영 기준점과 기존 경�
 
 ## 실기기 시험 이력
 
-2026-11-27 SM-G975N에서 기준 A와 UI 후보 `ce617de`가 각각 G8 Live 시작·종료 20회를 통과했다. 마지막 Stop 뒤 FGS와 활성 리스너는 각각 0개였고 임시 위치 권한을 회수했다. G9에서는 두 빌드에서 Live와 직접 GPS 요청을 대조했으며 fresh fix는 없었다. 대기 UI와 실행한 시험의 해제를 확인했고 보안 잠금이 필요한 후속 수명 검증은 BLOCKED다. 과거 `d0b3822`의 실제 GPS 수신과 G9의 이번 무수신은 각 시험의 기록으로 보존한다. [G8 Live 검증](recovery-ui-physical-g8.md#지도-전환재생과-live-해제) · [G9 현재 GPS 검증](recovery-ui-physical-g9.md) · [과거 실기기 GPS](real-device-final-validation.md)
+2026-11-27 SM-G975N에서 기준 A와 UI 후보 `ce617de`가 각각 G8 Live 시작·종료 20회를 통과했다. 마지막 Stop 뒤 FGS와 활성 `LocationListener`는 각각 0개였고 임시 위치 권한을 회수했다. G9에서는 두 빌드에서 Live와 직접 GPS 요청을 대조했으며 fresh fix는 없었다. 대기 UI와 실행한 시험의 해제를 확인했고 보안 잠금이 필요한 후속 수명 검증은 BLOCKED다. 과거 `d0b3822`의 실제 GPS 수신과 G9의 이번 무수신은 각 시험의 기록으로 보존한다. [G8 Live 검증](recovery-ui-physical-g8.md#지도-전환재생과-live-해제) · [G9 현재 GPS 검증](recovery-ui-physical-g9.md) · [과거 실기기 GPS](real-device-final-validation.md)
 
 ## 기술 근거
 

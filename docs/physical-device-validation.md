@@ -13,7 +13,7 @@
 
 ## PR #9 실기기 성능과 내구 (2026-11-27)
 
-SM-G975N에서 `a732af2`와 `ce617de`의 원본 Macrobenchmark를 시나리오별 각 9회 비교했다. 지도 전환과 주행은 조사 기준 이내였다. 콜드 TTFD 차이는 본 시험 +30.7%, 첫 재시험 −4.8%, 최종 재시험 +9.0%였다. 최종 재시험의 인접 비교에서 차이의 방향이 갈렸으며 지속적인 후보 고유 회귀는 확인하지 못했다. G7은 **INCONCLUSIVE**로 종료했다. [G7 본 시험](recovery-ui-physical-g7.md) · [G7 최종 재시험과 복원](recovery-ui-physical-g7-final-cold.md)
+SM-G975N에서 `a732af2`와 `ce617de`의 원본 Macrobenchmark를 시나리오별 각 9회 비교했다. 지도 전환과 주행은 조사 기준 이내였다. Cold Start TTFD 차이는 본 시험 +30.7%, 첫 재시험 −4.8%, 최종 재시험 +9.0%였다. 최종 재시험의 인접 비교에서 차이의 방향이 갈렸으며 지속적인 후보 고유 회귀는 확인하지 못했다. G7은 **INCONCLUSIVE**로 종료했다. [G7 본 시험](recovery-ui-physical-g7.md) · [G7 최종 재시험과 복원](recovery-ui-physical-g7-final-cold.md)
 
 G8 최초 시험은 A/C 각각 독립 내구 실행 1회, 지도 전환·재생 20회 및 Live 시작·종료 20회를 통과했다. 역순 재시험은 빌드별 독립 내구 실행 1회와 유휴 600초까지 완료했다. 역순 Native PSS 완료 중앙값과 최대값은 +10.53%와 +14.05%였다. 두 내구 비교에서 반복된 후보 Native Heap PSS 증가를 잔여 위험으로 기록하고 **INCONCLUSIVE**로 종료했다. [G8 최초](recovery-ui-physical-g8.md) · [G8 최종 재시험](recovery-ui-physical-g8-retest.md)
 
@@ -154,7 +154,7 @@ PSS는 재생 완료와 반복 초기화 이후에도 시작 시점보다 높았
 
 ### M10 렌더링 추적
 
-별도의 M10 45초 재생 1회에서 Perfetto Trace Processor로 `measureBlock` 구간을 조회했다. 앱 화면의 프레임 타임라인 행 273개 중 43개에는 `App Deadline Missed` 분류가 포함됐다. 앱 UI 스레드와 RenderThread의 스케줄링 실행 시간 합계는 각각 6.63초와 3.30초였다. RenderThread의 `DrawFrame` 구간 최대는 40.82ms였다. 이 추적은 UI 및 렌더링 스레드 수준을 보여주며 지도 그리기의 개별 함수 비용은 계측 범위에 포함되지 않았다. [Perfetto Trace Processor](https://perfetto.dev/docs/reference/trace-processor-cli)
+별도의 M10 45초 재생 1회에서 Perfetto Trace Processor로 `measureBlock` 구간을 조회했다. 앱 화면의 프레임 타임라인 행 273개 중 43개에는 `App Deadline Missed` 분류가 포함됐다. 앱 UI Thread와 RenderThread의 스케줄링 실행 시간 합계는 각각 6.63초와 3.30초였다. RenderThread의 `DrawFrame` 구간 최대는 40.82ms였다. 이 추적은 UI 및 렌더링 스레드 수준을 보여주며 지도 그리기의 개별 함수 비용은 계측 범위에 포함되지 않았다. [Perfetto Trace Processor](https://perfetto.dev/docs/reference/trace-processor-cli)
 
 
 ## Q06 지도 품질 개정의 내구 검증

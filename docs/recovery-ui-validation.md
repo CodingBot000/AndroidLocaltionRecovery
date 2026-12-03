@@ -57,7 +57,7 @@ API 33의 첫 오프라인 실행과 표시 대기만 추가한 재실행에서�
 
 ### F5 · 실기기
 
-2026-11-26의 UI 후속 작업에서는 단말이 없어 F5가 BLOCKED였다. 2026-11-27 연결된 SM-G975N에서 G7을 실행했다. 같은 실기기의 지도 준비는 675.4→675.0ms, 주행 Overrun P95는 101.4→102.0ms였다. 콜드 TTFD는 본 측정 1,465.6→1,915.0ms, 독립 재시험 2,113.2→2,011.0ms로 방향이 달랐다. G7 성능 수용은 **INCONCLUSIVE**다. [G7 결과와 복원](recovery-ui-physical-g7.md)
+2026-11-26의 UI 후속 작업에서는 단말이 없어 F5가 BLOCKED였다. 2026-11-27 연결된 SM-G975N에서 G7을 실행했다. 같은 실기기의 지도 준비는 675.4→675.0ms, 주행 Overrun P95는 101.4→102.0ms였다. Cold Start TTFD는 본 측정 1,465.6→1,915.0ms, 독립 재시험 2,113.2→2,011.0ms로 방향이 달랐다. G7 성능 수용은 **INCONCLUSIVE**다. [G7 결과와 복원](recovery-ui-physical-g7.md)
 
 G7 최종 콜드 재시험 A→C→C→A에서 TTID는 709.2→613.4ms, TTFD는 1,670.6→1,821.5ms였다. 최종 TTFD +9.0%는 조사 기준 이내였고 인접 비교 두 쌍의 차이 방향은 갈렸다. 후보 고유의 지속 회귀와 지연 원인을 확인하지 못해 **INCONCLUSIVE**로 G7을 종료했다. [최종 콜드 측정·trace·복원](recovery-ui-physical-g7-final-cold.md)
 
@@ -101,7 +101,7 @@ G8 최종 재시험 준비 시 잠금이 해제된 단말의 홈 화면 복원�
 | G4 화면 정보 및 조작 | PASS | OL07 상태별 캡처의 첫 화면 컨트롤과 실제 5× 선택을 확인했다. |
 | G5 기능·엔진 동등성 | PASS | 단위 83개, 평가 JSON 5종 동일, 앱 UI·지도·카메라·재생·Live 계측 및 APK 검사. |
 | G6 OS·접근성 | PASS | API 26·48MiB와 31/33/34/36, 한·영 및 글꼴 130%, 실제 TalkBack. |
-| G7 실기기 성능 | INCONCLUSIVE | 원본 각 9회, 콜드 재시험 두 차례에서 각 6회. 최종 콜드 TTFD +9.0%, 인접 쌍의 차이 방향이 갈렸다. [최초 G7](recovery-ui-physical-g7.md) · [최종 G7](recovery-ui-physical-g7-final-cold.md) |
+| G7 실기기 성능 | INCONCLUSIVE | 원본 각 9회, 콜드 재시험 두 차례에서 각 6회. 최종 Cold Start TTFD +9.0%, 인접 쌍의 차이 방향이 갈렸다. [최초 G7](recovery-ui-physical-g7.md) · [최종 G7](recovery-ui-physical-g7-final-cold.md) |
 | G8 실기기 메모리·내구 | INCONCLUSIVE | A→C와 C→A에서 빌드별 각 독립 실행 1회. 반복된 후보 Native Heap PSS 증가를 잔여 위험으로 기록하고 종료했다. [최초 G8](recovery-ui-physical-g8.md) · [최종 G8](recovery-ui-physical-g8-retest.md) |
 | G9 실제 GPS·서비스 | INCONCLUSIVE | A/C의 기존 Live·직접 GPS 무수신, 대기 UI와 해제 확인. A 화면 OFF 유지 재시험 통과, 잠금 후 복귀·C 수명·추가 GPS BLOCKED. [최초 G9](recovery-ui-physical-g9.md) · [재시험](recovery-ui-physical-g9-followup.md) |
 | G10 공개 자료 | PASS | 최종 원본 PNG, 이전 이력, 상대 링크 및 개인정보 노출 검사. |
@@ -165,7 +165,7 @@ API 36의 오프라인·시나리오·재생·지도 전환 계측 13개, 실제
 
 OL07의 실제 5× 재생 결과가 독립 재생 결과와 일치했고, 결과 대화상자를 연 뒤 Reset에서 이전 결과가 해제됐다. API 36 Live 자원 정리 계측 7개도 통과했다.
 
-초기 후보의 지도 전환 Frame Overrun P95는 40.5→52.0ms로 늘었다. 전환 trace 9개씩에서 UI 스레드 실행 중앙값은 93.2→97.2ms, RenderThread는 199.3→162.7ms였다. 실행 시간 중앙값으로 느린 프레임의 원인을 확정할 수 없었다. HUD, 최근 판정, 지도를 하나의 지연 목록 항목에 묶고 상태 읽기는 각각의 Composable에 유지했다. 지도 높이 공식과 조작을 유지했다. 재시험 첫 세트의 전환 P95는 42.3ms였다.
+초기 후보의 지도 전환 Frame Overrun P95는 40.5→52.0ms로 늘었다. 전환 trace 9개씩에서 UI Thread 실행 중앙값은 93.2→97.2ms, RenderThread는 199.3→162.7ms였다. 실행 시간 중앙값으로 느린 프레임의 원인을 확정할 수 없었다. HUD, 최근 판정, 지도를 하나의 지연 목록 항목에 묶고 상태 읽기는 각각의 Composable에 유지했다. 지도 높이 공식과 조작을 유지했다. 재시험 첫 세트의 전환 P95는 42.3ms였다.
 
 ### 최종 후보 성능 비교
 
@@ -174,7 +174,7 @@ OL07의 실제 5× 재생 결과가 독립 재생 결과와 일치했고, 결과
 | 지표 | 기준선 A | 최종 B | 추가 기준선 A4 |
 |---|---:|---:|---:|
 | O10 콜드 TTID 중앙값 | 207.3ms | 204.8ms | 219.3ms |
-| O10 콜드 TTFD 중앙값 | 774.0ms | 800.7ms | 795.8ms |
+| O10 Cold Start TTFD 중앙값 | 774.0ms | 800.7ms | 795.8ms |
 | O10→O07 지도 준비 중앙값 | 486.6ms | 946.9ms | 476.5ms |
 | 전환 Frame CPU P95 | 56.7ms | 60.6ms | 63.1ms |
 | 전환 Frame Overrun P95 | 40.5ms | 44.7ms | 46.8ms |
@@ -191,7 +191,7 @@ Frame P95는 각 빌드의 원시 표본을 합산한 nearest-rank 값이다. �
 
 | 환경 | 실제 결과 |
 |---|---|
-| API 26 · 앱 힙 48MiB | O10 스모크와 20회 지도 전환·재생 및 재생성 2개 PASS. Live lifecycle 2개 PASS, API 30+ 테스트 provider 계측 1개는 기존 조건에 따라 건너뜀. |
+| API 26 · 앱 Heap 48MiB | O10 스모크와 20회 지도 전환·재생 및 재생성 2개 PASS. Live lifecycle 2개 PASS, API 30+ 테스트 provider 계측 1개는 기존 조건에 따라 건너뜀. |
 | API 31 | 오프라인 스모크 1개와 Live lifecycle 3개 PASS. |
 | API 33·34 | 각각 오프라인 스모크 1개와 Live lifecycle 3개 PASS. 위치 권한 거부·대략 위치, 알림 권한 거부, 알림에서 Stop까지 확인했다. |
 | API 36 · ARM64 | 최종 UI 오프라인·재생·전환 계측 13개 PASS. OL07 5×와 독립 평가 일치, 결과 진입과 Reset 포함. 실제 캡처, 한국어·글꼴 130% 야간 소형 화면, TalkBack을 각각 재실행해 PASS. Live lifecycle 및 정리 계측 7개 PASS. |

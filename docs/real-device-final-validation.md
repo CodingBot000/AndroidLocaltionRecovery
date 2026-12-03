@@ -59,7 +59,7 @@ SM-G975N의 같은 비디버그·profileable benchmark 대상, USB 충전, 화�
 | 지표 (ms) | 기준선 | 최신 | 최신−기준선 |
 |---|---:|---:|---:|
 | O10 콜드 TTID 중앙값 | 545.1 | 464.3 | -80.8 |
-| O10 콜드 TTFD 중앙값 | 1,871.8 | 1,343.9 | -527.9 |
+| O10 Cold Start TTFD 중앙값 | 1,871.8 | 1,343.9 | -527.9 |
 | O10→O07 지도 준비 중앙값 | 661.9 | 670.2 | +8.3 |
 | 지도 전환 Frame CPU P95 | 61.6 | 91.0 | +29.4 |
 | 지도 전환 시한 초과 P95 | 47.9 | 81.3 | +33.4 |
@@ -68,7 +68,7 @@ SM-G975N의 같은 비디버그·profileable benchmark 대상, USB 충전, 화�
 
 시작·지도 준비 값은 9회 중앙값이다. Frame P95는 시나리오별 유효 프레임 표본을 합산하고 nearest-rank로 집계했다. 전환의 CPU 프레임 표본은 기준선 48개·최신 117개, 주행은 기준선 113개·최신 92개다. 지도 준비 경과는 O10→O07 구간이며 전환의 프레임 집계에는 O10으로 돌아오는 프레임도 포함된다.
 
-대표 Perfetto는 각 빌드의 첫 유효 세트의 첫 반복이다. 주행 `measureBlock` 약 8.7초에서 앱 UI 스레드 CPU 시간은 1,219→2,419ms, RenderThread는 3,061→2,969ms였다. 양쪽 trace의 app frame timeline에 App Deadline Missed가 관측됐다. 단일 trace의 스케줄 관측이라 차이의 개별 렌더링 원인을 확정할 수 없으며, timeline 행의 개수는 FPS가 아니다. O10 콜드 기동은 빨라졌고 주행의 느린 프레임은 더 늦어졌다. 두 버전 사이에는 지도 준비, 파싱과 렌더링 변경이 누적돼 있다. [Macrobenchmark 지표](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics) · [Perfetto 분석](https://perfetto.dev/docs/reference/trace-processor-cli) · [익명화 원본](benchmarks/sm-g975n-final-validation.json)
+대표 Perfetto는 각 빌드의 첫 유효 세트의 첫 반복이다. 주행 `measureBlock` 약 8.7초에서 앱 UI Thread CPU 시간은 1,219→2,419ms, RenderThread는 3,061→2,969ms였다. 양쪽 trace의 app frame timeline에 App Deadline Missed가 관측됐다. 단일 trace의 스케줄 관측이라 차이의 개별 렌더링 원인을 확정할 수 없으며, timeline 행의 개수는 FPS가 아니다. O10 콜드 기동은 빨라졌고 주행의 느린 프레임은 더 늦어졌다. 두 버전 사이에는 지도 준비, 파싱과 렌더링 변경이 누적돼 있다. [Macrobenchmark 지표](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics) · [Perfetto 분석](https://perfetto.dev/docs/reference/trace-processor-cli) · [익명화 원본](benchmarks/sm-g975n-final-validation.json)
 
 ## RD4 반복·장시간 안정성
 

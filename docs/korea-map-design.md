@@ -34,7 +34,7 @@ flowchart TD
 | Mid | 중간 단순화, 주요 시설과 도로 |
 | Overview | 전체 경로, 주요 도로 및 축소 형상 |
 
-Android 8·48MiB 이하 앱 힙 조건에서는 정적 지도에 Software Canvas와 단일 viewport bitmap을 사용합니다. [장애 분석](stability-investigation.md)
+Android 8·48MiB 이하 앱 Heap 조건에서는 정적 지도에 Software Canvas와 단일 viewport bitmap을 사용합니다. [장애 분석](stability-investigation.md)
 
 대한민국 Geofabrik 추출본에서 10개 지역을 가공합니다. 각 지역은 기존 시나리오의 환경을 유지하기 위해 다른 도로망을 사용합니다. 기본 오프라인 앱과 JVM 평가는 같은 OSM v3 데이터와 가상 주행을 읽으며 실제 차량 위치를 수집하지 않습니다. 별도 Live 앱은 동일 지도 표현 모듈을 사용합니다.
 

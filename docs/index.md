@@ -10,7 +10,7 @@
 |---|---|---|
 | Android 아키텍처 | [시스템 아키텍처](architecture.md#전체-9개-모듈) | 9개 모듈의 Gradle 의존성, 순수 Kotlin 코어, MVVM·Compose, 현재 실행 구분과 이전 작업 취소 |
 | 위치 기반 서비스 | [위치 알고리즘](algorithm.md) · [Live 위치 설계](live-location.md) | 도로 매칭, 신호 손실 시 위치 추정과 복구, 경로 이탈, 위치 권한과 서비스·리스너 해제 |
-| 메모리 및 렌더링 | [저메모리 OOM 해결](stability-investigation.md#핵심-사례-저메모리-지도-oom) · [성능 최적화](refactor-performance.md) · [지도 렌더링 설계](korea-map-design.md) | JSON 스트리밍 파싱, 화면 영역 비트맵 재사용, 격자 기반 도로 탐색, 화면 영역과 확대 수준에 따른 렌더링 |
+| 메모리 및 렌더링 | [저메모리 OOM 해결](stability-investigation.md#핵심-사례-저메모리-지도-oom) · [성능 최적화](refactor-performance.md) · [지도 렌더링 설계](korea-map-design.md) | Streaming JSON Parsing, 화면 영역 비트맵 재사용, 격자 기반 도로 탐색, 화면 영역과 확대 수준에 따른 렌더링 |
 | 성능 분석 및 기술 판단 | [지도 전환 RCA](recovery-ui-switch-rca.md) · [렌더러 A/B와 후보 선택](rendering-memory-rca.md) | Macrobenchmark·Perfetto, 첫 표시와 관측 지연 분리, 채택 기준 |
 | 장애 대응 | [Android 장애 분석](stability-investigation.md) · [Compose 계측 RCA](compose-slot-table-rca.md) | OOM·OS 종료 대응, Debug ANR·Crash 진단, 계측 동기화 |
 | 네트워크 | [HTTP 신뢰성](network-reliability.md) | 독립 JVM loopback, timeout·retry·취소·응답 정합성 |

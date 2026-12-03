@@ -9,7 +9,7 @@
 | 게이트 | 최종 판정 | 확인 범위 |
 |---|---|---|
 | G3 에뮬레이터 성능 | **PASS** | 기존 API 36 ARM64 SwiftShader의 기동·지도 전환 근거와 최종 주행 각 6회의 원본 P95를 적용했다. 최종 Overrun P95는 +0.96ms(+0.18%)로 조사 기준 이내였다. [G3 최종](recovery-ui-emulator-g3-final-ride.md) |
-| G7 실기기 성능 | **INCONCLUSIVE** | SM-G975N에서 지도 전환·주행은 조사 기준 이내였다. 콜드 TTFD 비교는 시험과 순서에 따라 방향이 달랐다. [G7 본 측정](recovery-ui-physical-g7.md) · [G7 최종](recovery-ui-physical-g7-final-cold.md) |
+| G7 실기기 성능 | **INCONCLUSIVE** | SM-G975N에서 지도 전환·주행은 조사 기준 이내였다. Cold Start TTFD 비교는 시험과 순서에 따라 방향이 달랐다. [G7 본 측정](recovery-ui-physical-g7.md) · [G7 최종](recovery-ui-physical-g7-final-cold.md) |
 | G8 실기기 메모리·내구 | **INCONCLUSIVE** | 기능 내구와 서비스 정리를 확인했다. 후보의 더 큰 Native Heap PSS 완료 기울기는 두 내구 비교에서 반복됐다. [G8 최초](recovery-ui-physical-g8.md) · [G8 최종](recovery-ui-physical-g8-retest.md) |
 | G9 실기기 GPS·서비스 | **INCONCLUSIVE** | GPS 수신 대기 화면과 실행된 위치 서비스의 해제를 확인했다. 새 GPS 위치를 받지 못해 수신 좌표와 화면 표시의 정합성은 미확정이며, 잠금 해제 이후의 생명주기 시험도 미완료다. [G9 최초](recovery-ui-physical-g9.md) · [G9 재시험](recovery-ui-physical-g9-followup.md) |
 
