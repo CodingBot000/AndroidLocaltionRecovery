@@ -16,7 +16,7 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 |---|---|
 | GPS 관측 1건당 42.30 → 7.73µs · 서울 성수동 도로망을 주행 방향별로 나눈 18,490개 구간에서 JVM 7회 교대 측정한 중앙값 · 기존 판정 일치. [Spatial Grid 측정](docs/refactor-performance.md#jvm-도로-매칭) | 336,244 → 15,834KiB · Android 8의 앱 힙 한도 48MiB에서 JSON 스트리밍 파싱만 적용한 빌드와 렌더링 수정 빌드의 물리 메모리 사용량(PSS) 최대 관측값 비교(각 13·12개 표본). [OOM 해결](docs/stability-investigation.md#핵심-사례-저메모리-지도-oom) |
 | **83개** JVM·Android 단위 테스트 통과 | **9개** Gradle 모듈 · 의존성 자동 검사 |
-| 최종 빌드의 위치 평가 결과 파일 5종이 기존 평가 결과와 바이트 단위로 일치. 앱에서 같은 시나리오의 1×·5× 평가 결과도 일치. [자동화 검증](docs/verification.md#최신-구현-검증-요약) | 순수 Kotlin 코어, Compose 표현 계층, Android 위치 어댑터, 독립 HTTP 실험과 Benchmark 분리. [모듈 설계](docs/architecture.md#전체-9개-모듈) |
+| 최종 빌드의 위치 평가 결과 파일 5종이 기존 평가 결과와 바이트 단위로 일치. [자동화 검증](docs/verification.md#최신-구현-검증-요약) | 순수 Kotlin 코어, Compose 표현 계층, Android 위치 어댑터, 독립 HTTP 실험과 Benchmark 분리. [모듈 설계](docs/architecture.md#전체-9개-모듈) |
 
 성능 수치는 각 최적화 당시의 명시된 환경과 비교 빌드에서 측정한 결과입니다.
 
@@ -35,7 +35,9 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 </p>
 <p align="center">28초 정상 추적 &nbsp; | &nbsp; 54초 GPS 신호 손실·위치 추정 &nbsp; | &nbsp; 73초 정상 추적 복귀</p>
 
-남산 터널의 실제 도로망을 바탕으로 신호가 장시간 끊기는 상황을 재현했습니다. 가상 주행에서 위치 추정 중단과 정상 추적 복귀를 확인할 수 있습니다. **대표 사례(Demos) → OL07 → 5× → 재생(Play)** 으로 주요 판정 흐름을 확인할 수 있습니다.
+남산 터널의 실제 도로망을 바탕으로 가상 주행 중 GPS 신호가 장시간 끊기는 상황을 재현했습니다. 위치 추정 한도에 도달하면 추정을 중단하고, 유효한 GPS 관측이 이어지면 정상 추적으로 복귀하는 흐름을 실제 앱에서 검증했습니다.
+
+시연은 **대표 사례(Demos) → OL07 → 5× → 재생(Play)** 으로 실행할 수 있습니다. **1×**는 가상 주행을 실제 시간과 같은 속도로, **5×**는 같은 GPS 입력을 가상 시각과 순서를 유지한 채 5배 빠르게 재생합니다. 배속 기능을 쓰면 같은 장애 상황을 더 짧은 시간에 반복 검증할 수 있습니다.
 
 | 63초 추정 중단 | 71초 재획득 후보 | 주행 평가 결과 |
 |:---:|:---:|:---:|
@@ -52,7 +54,7 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 | **성능 계측·원인 분석** | Macrobenchmark·Perfetto·FrameTimeline으로 기동·지도 전환·주행을 분리 측정했습니다. 지도가 화면에 처음 표시된 시점과 UIAutomator가 접근성 정보로 지도 준비 완료를 감지한 시점을 따로 측정하고 캐시 대조 실험으로 지연 구간을 확인했습니다. 별도 렌더러 A/B에서는 기동·주행까지 비교해 수용 기준을 충족하지 못한 후보를 기각했습니다. [지도 전환 RCA](docs/recovery-ui-switch-rca.md) · [렌더러 선택](docs/rendering-memory-rca.md) |
 | **Android 플랫폼·안정성** | LocationManager와 위치 Foreground Service를 연동하고, 현재 세션의 위치 콜백만 처리하도록 했습니다. SM-G975N에서 위치 서비스 시작·종료 20회를 반복해 서비스와 리스너 해제를 확인했습니다. Debug 장애 하네스로 ANR·Crash를 재현하고 ApplicationExitInfo·trace로 진단했습니다. Compose 계측에서 백그라운드 스레드의 UI 갱신 오류와 이후 화면 종료 중 발생한 내부 상태 오류를 구분해 테스트 실행 스레드와 UI 준비 조건을 수정했습니다. [Live 설계](docs/live-location.md) · [장애 분석](docs/stability-investigation.md) · [Compose RCA](docs/compose-slot-table-rca.md) |
 | **네트워크 신뢰성** | 독립 JVM HTTP 경로 요청 실험에서 OkHttp로 타임아웃, 대기 간격을 조정하는 제한된 재시도, 요청 취소를 구현했습니다. 현재 요청과 경로 버전에 맞는 응답만 반영해 늦게 도착한 응답이 최신 경로를 덮어쓰지 않게 했습니다. MockWebServer 기반 테스트 17개로 장애 계약을 검증했습니다. [네트워크 설계·테스트](docs/network-reliability.md) |
-| **회귀 테스트 및 CI** | JVM·Android 단위 테스트 83개, API 26·31·33·34·36 에뮬레이터의 플랫폼 계측, TalkBack 및 소형 화면 검증. 결정적 가상 위치 평가와 Android 1×·5× 재생의 결과를 대조하고 모듈 경계·APK·지도 및 주행 테스트 데이터·Lint·테스트를 GitHub Actions로 검증합니다. [검증 및 재현](docs/verification.md) · [CI](https://github.com/CodingBot000/AndroidLocaltionRecovery/actions) |
+| **회귀 테스트 및 CI** | JVM·Android 단위 테스트 83개, API 26·31·33·34·36 에뮬레이터의 플랫폼 계측, TalkBack 및 소형 화면 검증. 가상 주행에서 독립 평가와 앱의 위치 판정 결과를 대조하고 모듈 경계·APK·지도 및 주행 테스트 데이터·Lint·테스트를 GitHub Actions로 검증합니다. [검증 및 재현](docs/verification.md) · [CI](https://github.com/CodingBot000/AndroidLocaltionRecovery/actions) |
 
 ## 아키텍처
 
@@ -64,7 +66,7 @@ Kotlin · Jetpack Compose · MVVM · Coroutines / StateFlow · Gradle Multi-Modu
 
 | 확인한 기능 | 검증 |
 |---|---|
-| 위치 판단·재생 | 기존 위치 판정 사례 84개와 데이터 로딩 오류 3개. 최종 빌드의 평가 파일 5종이 기존 결과와 일치했고, 남산 터널 가상 주행의 1×·5× 평가 결과도 일치 |
+| 위치 판단·재생 | 남산 터널 가상 주행에서 GPS 신호 손실, 위치 추정 중단, 정상 추적 복귀를 검증했습니다. 기존 평가는 위치 판정 사례 84개와 데이터 로딩 오류 3개를 포함하며, 최종 빌드의 평가 파일 5종은 기존 결과와 바이트 단위로 일치했습니다. |
 | Android 호환성 | Android 8·앱 힙 한도 48MiB 환경에서 성수동 지도 기동 및 전환·재생 20회, API 31·33·34·36의 플랫폼 계측 |
 | 실기기 기능 내구 | SM-G975N에서 성수동 지도 180초 가상 주행과 상태 초기화 10회, 지도 전환·재생 20회, 위치 서비스 시작·종료 20회 |
 
